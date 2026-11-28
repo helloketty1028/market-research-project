@@ -1,0 +1,6 @@
+id,market,symbol,currency,asset_type,enabled,source
+US-NVDA,US,NVDA,USD,stock,yes,Alpha Vantage
+US-QQQ,US,QQQ,USD,etf,yes,Alpha Vantage
+SG-D05,SG,D05,SGD,stock,no,unconfigured
+HK-02899,HK,02899,HKD,stock,no,unconfigured
+CN-510300,CN,510300,CNY,etf,no,unconfigured
