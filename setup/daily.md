@@ -5,5 +5,6 @@
 3. inbox/batch.json 是 UTF-8 JSON 数组，每个启用标的一条；quotes.py 已写的行保留，Alpha Vantage 等连接器标的由本次运行手工补入同一文件。成功字段 id,status="ok",symbol,currency,date（当地 YYYY-MM-DD）,close（十进制字符串）,source（自选池的 source 或 fallback_sources 中的来源名）。滞后字段同成功字段，status="stale"，并写 reason。失败字段 id,status="unavailable",reason。比如 US-NVDA 的 symbol 是 NVDA，source 是 Alpha Vantage。不可填示例价或推测数据。
 4. 执行 python scripts/daily.py --input inbox/batch.json。若系统只有 python3 则用 python3。退出码 0 表示行情全部成功，2 为已生成部分、滞后或失败报告，其他非零表示验证失败。归档后它把 inbox/bars/ 里的日线追加到 history/<id>/（按日期去重，已有日期不改写，与已归档收盘价不一致时停止追加并提示），输出每个标的的 History 行，供日报的数据覆盖统计引用。验证失败时保留日志，不发布不一致记录。如发现旧行情被供应商更正，标明差异供核对。
 5. 对已配齐并保持更新的 history/<id>/ 标的运行 python scripts/forecast.py --id <id>。缺 numpy/scikit-learn 时程序自动改用 base20-py-v1（纯 Python，只发布历史基准率和基准 Brier），日报须注明“简化模型”。预测程序的输出追加到本次日报：模型概率（null 显示“样本外未优于基准”）、基准率、样本外 Brier 与验证窗口数。不能计算时保留原因。重复跑日报会先重新生成报价表，再从原始预测台账渲染同一预测段。预测留档后不得改写。
+5a. 运行 python scripts/signals.py daily（规则见 setup/signals.md），把输出的“技术信号”段落原样追加到本期日报。缺 numpy 或计算失败时写明原因，继续其余步骤。
 6. 按 setup/research.md 完成逐标的公告核查、20日下探风险和组合集中度摘要，含数据覆盖统计。即使全部报价失败也完成能核实的公告分析。
 7. 云端运行只提交 state/、reports/ 和 daily.py 追加的 history/ 下合法行情、历史、预测与报告的变动，推送回 claude/research-daily。其他修改或密钥不提交。推送被拒绝或分支落后时不强推，重新读取远端并重跑。仅确认远端提交可见后报告归档成功。输出报告路径、Git 提交号、成功/失败标的数和各标的行情日期；有不可用标的须注明。
