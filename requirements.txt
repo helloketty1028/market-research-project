@@ -1,0 +1,4 @@
+# 云端环境启动脚本和本机一次性安装：pip install -r requirements.txt
+# 基础采集（daily.py、quotes.py、history.py update、downside.py）只用标准库；以下依赖用于 20 日模型和交易日历。
+-r setup/requirements-model.txt
+exchange_calendars==4.13.3
