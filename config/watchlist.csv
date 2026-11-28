@@ -1,12 +1,12 @@
-id,market,symbol,currency,asset_type,enabled,source,quote_symbol,focus,primary_news
-CN-600048,CN,600048,CNY,stock,yes,Yahoo Finance,600048.SS,签约销售和回款及债务到期,上交所公告和保利发展月度经营简报
-HK-02899,HK,02899,HKD,stock,yes,Yahoo Finance,2899.HK,金铜价格及产量和成本及矿山运营,港交所披露易和紫金矿业产量公告
-HK-02823,HK,02823,HKD,etf,yes,Yahoo Finance,2823.HK,A50行业集中和人民币及溢折价,贝莱德香港本基金持仓和富时指数公告
-HK-03067,HK,03067,HKD,etf,yes,Yahoo Finance,3067.HK,恒生科技权重股财报和科技监管,贝莱德香港本基金持仓和恒生指数公司公告
-HK-02714,HK,02714,HKD,stock,yes,Yahoo Finance,2714.HK,生猪售价和养殖成本及出栏量及H股历史长度,港交所披露易和牧原销售公告
-SG-ESG,SG,ESG,SGD,etf,yes,Yahoo Finance,ESG.SI,低碳指数持仓和银行业权重及与D05重叠,SGX公告和Lion Global Investors基金披露
-SG-D05,SG,D05,SGD,stock,yes,Yahoo Finance,D05.SI,净息差和坏账拨备及贷款增长,SGX公告和DBS投资者关系
-SG-C6L,SG,C6L,SGD,stock,yes,Yahoo Finance,C6L.SI,客运收益和客座率及航油对冲,SGX公告和新航投资者关系
-US-QQQ,US,QQQ,USD,etf,yes,Alpha Vantage,QQQ,纳指100头部持仓和盈利预期及美债利率,Invesco持仓和SEC披露及美联储公告
-US-NVDA,US,NVDA,USD,stock,no,Alpha Vantage,NVDA,仅保留已有档案,
-CN-510300,CN,510300,CNY,etf,no,unconfigured,,未启用样例,
+id,market,symbol,currency,asset_type,enabled,source,quote_symbol,focus,primary_news,history_symbol,fallback_sources
+CN-600048,CN,600048,CNY,stock,yes,Yahoo Finance,600048.SS,签约销售和回款及债务到期,上交所公告和保利发展月度经营简报,,
+HK-02899,HK,02899,HKD,stock,yes,Yahoo Finance,2899.HK,金铜价格及产量和成本及矿山运营,港交所披露易和紫金矿业产量公告,,Stooq=2899.hk
+HK-02823,HK,02823,HKD,etf,yes,Yahoo Finance,2823.HK,A50行业集中和人民币及溢折价,贝莱德香港本基金持仓和富时指数公告,,Stooq=2823.hk
+HK-03067,HK,03067,HKD,etf,yes,Yahoo Finance,3067.HK,恒生科技权重股财报和科技监管,贝莱德香港本基金持仓和恒生指数公司公告,,Stooq=3067.hk
+HK-02714,HK,02714,HKD,stock,yes,Yahoo Finance,2714.HK,生猪售价和养殖成本及出栏量及H股历史长度,港交所披露易和牧原销售公告,,Stooq=2714.hk
+SG-ESG,SG,ESG,SGD,etf,yes,Yahoo Finance,ESG.SI,低碳指数持仓和银行业权重及与D05重叠,SGX公告和Lion Global Investors基金披露,,
+SG-D05,SG,D05,SGD,stock,yes,Yahoo Finance,D05.SI,净息差和坏账拨备及贷款增长,SGX公告和DBS投资者关系,,
+SG-C6L,SG,C6L,SGD,stock,yes,Yahoo Finance,C6L.SI,客运收益和客座率及航油对冲,SGX公告和新航投资者关系,,
+US-QQQ,US,QQQ,USD,etf,yes,Alpha Vantage,QQQ,纳指100头部持仓和盈利预期及美债利率,Invesco持仓和SEC披露及美联储公告,QQQ,
+US-NVDA,US,NVDA,USD,stock,no,Alpha Vantage,NVDA,仅保留已有档案,,,
+CN-510300,CN,510300,CNY,etf,no,unconfigured,,未启用样例,,,

@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from datetime import date, datetime
 from pathlib import Path
 import statistics
@@ -11,6 +12,7 @@ from daily import ROOT, SGT, read_watchlist
 
 H = 20
 VERSION = "lr20-v1"
+FALLBACK_VERSION = "base20-py-v1"  # simplified: historical base rate only, used when numpy/scikit-learn are missing
 
 
 def read_csv(path):
@@ -19,15 +21,14 @@ def read_csv(path):
 
 
 def inputs(folder, day):
-    import numpy as np
     rows = read_csv(folder / "total_return.csv")
     dates = [date.fromisoformat(row["date"]) for row in rows]
-    levels = np.array([float(row["level"]) for row in rows])
+    levels = [float(row["level"]) for row in rows]
     calendar = [date.fromisoformat(row["date"]) for row in read_csv(folder / "sessions.csv")]
     if calendar != sorted(set(calendar)) or not calendar or calendar[-1] < day:
         raise ValueError("Need unique, ordered market sessions covering the run date and beyond")
     expected = [d for d in calendar if dates and dates[0] <= d < day]
-    if not dates or dates != expected or not np.isfinite(levels).all() or (levels <= 0).any():
+    if not dates or dates != expected or not all(math.isfinite(x) and x > 0 for x in levels):
         raise ValueError("History needs positive total-return levels for all completed sessions, in date order")
     meta = json.loads((folder / "source.json").read_text(encoding="utf-8-sig"))
     if meta["basis"] != "total_return" or not meta["source"] or not meta["calendar_source"]:
@@ -35,8 +36,39 @@ def inputs(folder, day):
     return dates, levels, meta
 
 
+def model_available():
+    try:
+        import numpy  # noqa: F401
+        import sklearn  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
+def forecast_simple(levels):
+    """Pure-Python fallback: same walk-forward folds, but only the historical base rate is published."""
+    n = len(levels)
+    labels = [int(levels[t + H] > levels[t]) for t in range(H, n - H)]  # origin t uses labels[:t-2H+1]
+
+    def base_at(origin):
+        y = labels[:origin - 2 * H + 1]
+        if not y:
+            raise ValueError("No matured training labels")
+        return sum(y) / len(y)
+
+    folds = list(range(2*H + 251, n - H, H))
+    if len(folds) < 30:
+        raise ValueError(f"Insufficient walk-forward test windows: {len(folds)}/30")
+    errors = [(base_at(o) - int(levels[o + H] > levels[o])) ** 2 for o in folds]
+    benchmark = statistics.mean(errors)
+    return dict(model_probability=None, baseline=base_at(n - 1), test_windows=len(folds),
+                brier=None, baseline_brier=benchmark,
+                note="简化模型：缺 numpy/scikit-learn，只发布历史基准率，不是逻辑回归预测")
+
+
 def forecast(levels):
     import numpy as np
+    levels = np.array(levels)
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
     from sklearn.preprocessing import StandardScaler
@@ -93,7 +125,8 @@ def main():
     if not (ROOT / "state" / args.id / f"{latest}.json").exists():
         raise ValueError("Archive the corresponding session quote before issuing a forecast")
     indexes = {d.isoformat(): i for i, d in enumerate(dates)}
-    ledger = ROOT / "state" / "forecasts" / args.id / VERSION
+    version = VERSION if model_available() else FALLBACK_VERSION
+    ledger = ROOT / "state" / "forecasts" / args.id / version
     for path in sorted(ledger.glob("*.json")):
         old = json.loads(path.read_text(encoding="utf-8"))
         if old["date"] not in indexes:
@@ -104,12 +137,12 @@ def main():
             realized = float(levels[t + H] / levels[t] - 1)
             save_new(outcome, dict(origin=old["date"], end=dates[t+H].isoformat(),
                                    total_return=realized, up=int(realized > 0),
-                                   evaluated_at=now.isoformat(), model=VERSION))
+                                   evaluated_at=now.isoformat(), model=version))
     path = ledger / f"{latest}.json"
     if not path.exists():
-        result = forecast(levels)
+        result = forecast(levels) if version == VERSION else forecast_simple(levels)
         result.update(date=latest, issued_at=now.isoformat(), symbol=asset["symbol"],
-                      id=args.id, currency=asset["currency"], horizon=H, model=VERSION,
+                      id=args.id, currency=asset["currency"], horizon=H, model=version,
                       basis=meta["basis"], source=meta["source"], calendar_source=meta["calendar_source"],
                       history_sha256=hashlib.sha256((folder/"total_return.csv").read_bytes()).hexdigest())
         save_new(path, result)

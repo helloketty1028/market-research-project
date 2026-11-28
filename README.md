@@ -10,4 +10,4 @@
 4. 提示词：“使用远端 claude/research-daily 的最新提交，同时将其作为输出分支。读取 CLAUDE.md 和 setup/daily.md 并执行。仅推送 state/ 和 reports/ 的变化到此分支。告诉我行情截止日期、成功和失败项、报告路径和远端提交号。”
 5. 点 Run now。去 GitHub 切到 claude/research-daily 查看日报。再运行一次，验收同日无重复行情。若云端没有授权，先连接 GitHub 并给本任务添加 Alpha Vantage。在 History 展开运行记录，核对任务内的取数以及 git push，不只看外层状态。
 ## 扩展
-config/watchlist.csv 里的 SG/HK/CN 均为待验证样例。逐市场核实本账户行情权限和供应商使用的代码、币种、日历、日期，再修改 source、symbol 和 enabled；给 setup/daily.md 补上对应数据接口与字段映射。普通基金须另指定份额和净值披露口径。股票/ETF 的概率模型接入见 setup/model.md。
+config/watchlist.csv 里的 SG/HK/CN 均为待验证样例。逐市场核实本账户行情权限和供应商使用的代码、币种、日历、日期，再修改 source、symbol 和 enabled；给 setup/daily.md 补上对应数据接口与字段映射。普通基金须另指定份额和净值披露口径。股票/ETF 的概率模型接入见 setup/model.md。港股、新加坡标的的备用行情源写在 watchlist 的 fallback_sources 列（格式 来源名=代码，多个用分号隔开）；history_symbol 用于连接器标的（如 QQQ）从 Yahoo 取历史日线，报价仍走原来源。

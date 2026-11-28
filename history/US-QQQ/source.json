@@ -1,0 +1,22 @@
+{
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, QQQ, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "price_source": "Yahoo Finance chart API v8, QQQ, close/low (split-adjusted, not dividend-adjusted)",
+  "calendar_source": "exchange_calendars 4.13.3 XNYS",
+  "currency": "USD",
+  "vendor_name": "Invesco QQQ Trust",
+  "vendor_exchange": "NasdaqGM",
+  "backfilled_at": "2026-11-28T13:14:30+08:00",
+  "requested_start": "2016-11-28",
+  "first_date": "2016-11-28",
+  "last_date": "2026-11-27",
+  "sessions": 2514,
+  "gaps": {
+    "extra_vendor_rows": [],
+    "excluded_sessions": [],
+    "dropped_before": null,
+    "max_gap_run": 2
+  },
+  "gap_policy": "Calendar sessions with no vendor bar, in runs of at most 2, are excluded from sessions.csv (the close-to-close move across them is kept); longer runs cut the history. No bar is filled in or estimated.",
+  "note": "history/ is research input; quotes in state/ stay the archive of record."
+}
