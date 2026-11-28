@@ -5,3 +5,5 @@
 此项目用于行情和研究。仅使用行情查询权限。密钥只通过连接器授权。生产定时任务仅写 state/ 和 reports/。
 
 每日分析范围以 config/watchlist.csv 的 enabled=yes 为准。quote_symbol 是供应商查询代码；归档 symbol 始终使用原表 symbol。报价完成后执行 setup/research.md 的新闻、风险和结果验收。行情、新闻检索、历史风险和预测分别标明可用状态；某一项失败时继续其余项。
+
+早晚任务按 setup/session-cycle.md 的 AM 或 PM 入口运行。07:30 AM 继续执行原日报；19:30 PM 单独归档。盘前一日预测和原20日预测使用独立台账，按各自到期日评分。
