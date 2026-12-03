@@ -1,0 +1,75 @@
+{
+  "version": "rng-v1",
+  "id": "SG-ESG",
+  "market": "SG",
+  "currency": "SGD",
+  "origin": "2026-12-03",
+  "close": 1.238,
+  "sigma_daily": 0.00954,
+  "sigma_ewma": 0.01007,
+  "sigma_252": 0.00899,
+  "confidence": 0.8,
+  "bands": {
+    "h5": {
+      "sessions": 5,
+      "expiry": "2026-12-10",
+      "low": 1.2046,
+      "high": 1.2723,
+      "width_pct": 5.47,
+      "note": null
+    },
+    "h21": {
+      "sessions": 21,
+      "expiry": null,
+      "low": 1.1705,
+      "high": 1.3094,
+      "width_pct": 11.22,
+      "note": "sessions.csv 未覆盖到期日，需运行 history.py calendar"
+    },
+    "h63": {
+      "sessions": 63,
+      "expiry": null,
+      "low": 1.1234,
+      "high": 1.3642,
+      "width_pct": 19.45,
+      "note": "sessions.csv 未覆盖到期日，需运行 history.py calendar"
+    }
+  },
+  "atr14": 0.0188,
+  "stop": 1.2004,
+  "support": {
+    "s20": 1.205,
+    "s60": 1.205
+  },
+  "resistance": {
+    "r20": 1.341,
+    "r60": 1.483
+  },
+  "sma50": 1.3212,
+  "sma200": 1.3878,
+  "dd_252": -22.63,
+  "vol_pct_3y": 88,
+  "vol_21d_daily": 0.01195,
+  "staged_buys": [
+    {
+      "weight": 0.3,
+      "price": 1.205
+    },
+    {
+      "weight": 0.3,
+      "price": 1.1862
+    },
+    {
+      "weight": 0.4,
+      "price": 1.1674
+    }
+  ],
+  "market_tier": "red",
+  "disclaimer": "区间基于历史波动率，是统计参考，不是买卖建议；价位可能被跌穿或突破。",
+  "issued_at": "2026-12-03T23:11:26+08:00",
+  "data": {
+    "archived_last": "2026-11-26",
+    "vendor": "Yahoo Finance ESG.SI",
+    "url": "https://finance.yahoo.com/quote/ESG.SI/history/"
+  }
+}
