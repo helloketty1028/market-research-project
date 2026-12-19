@@ -1,0 +1,18 @@
+{
+  "model_probability": null,
+  "baseline": 0.6083481349911191,
+  "test_windows": 43,
+  "brier": 0.2608678554924819,
+  "baseline_brier": 0.25729387609309917,
+  "date": "2026-12-18",
+  "issued_at": "2026-12-19T23:04:29.875670+08:00",
+  "symbol": "ESG",
+  "id": "SG-ESG",
+  "currency": "SGD",
+  "horizon": 20,
+  "model": "lr20-v1",
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, ESG.SI, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "calendar_source": "exchange_calendars 4.13.3 XSES",
+  "history_sha256": "21351539858bb86a49efa9bd5e51e639b5dd447a727bfcbe959eb11d0ec99c14"
+}
