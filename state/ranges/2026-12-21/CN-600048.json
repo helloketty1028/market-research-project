@@ -1,0 +1,75 @@
+{
+  "version": "rng-v1",
+  "id": "CN-600048",
+  "market": "CN",
+  "currency": "CNY",
+  "origin": "2026-12-21",
+  "close": 5.4,
+  "sigma_daily": 0.01867,
+  "sigma_ewma": 0.01615,
+  "sigma_252": 0.02088,
+  "confidence": 0.8,
+  "bands": {
+    "h5": {
+      "sessions": 5,
+      "expiry": "2026-12-28",
+      "low": 5.1187,
+      "high": 5.6967,
+      "width_pct": 10.7,
+      "note": null
+    },
+    "h21": {
+      "sessions": 21,
+      "expiry": null,
+      "low": 4.8393,
+      "high": 6.0257,
+      "width_pct": 21.97,
+      "note": "sessions.csv 未覆盖到期日，需运行 history.py calendar"
+    },
+    "h63": {
+      "sessions": 63,
+      "expiry": null,
+      "low": 4.4661,
+      "high": 6.5292,
+      "width_pct": 38.21,
+      "note": "sessions.csv 未覆盖到期日，需运行 history.py calendar"
+    }
+  },
+  "atr14": 0.1475,
+  "stop": 5.105,
+  "support": {
+    "s20": 4.88,
+    "s60": 4.87
+  },
+  "resistance": {
+    "r20": 5.47,
+    "r60": 5.9
+  },
+  "sma50": 5.3212,
+  "sma200": 5.4767,
+  "dd_252": -25.93,
+  "vol_pct_3y": 23,
+  "vol_21d_daily": 0.01499,
+  "staged_buys": [
+    {
+      "weight": 0.3,
+      "price": 4.88
+    },
+    {
+      "weight": 0.3,
+      "price": 4.7325
+    },
+    {
+      "weight": 0.4,
+      "price": 4.585
+    }
+  ],
+  "market_tier": "yellow",
+  "disclaimer": "区间基于历史波动率，是统计参考，不是买卖建议；价位可能被跌穿或突破。",
+  "issued_at": "2026-12-21T18:09:41+08:00",
+  "data": {
+    "archived_last": "2026-12-18",
+    "vendor": "Yahoo Finance 600048.SS",
+    "url": "https://finance.yahoo.com/quote/600048.SS/history/"
+  }
+}

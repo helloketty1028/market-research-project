@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "HK-02823",
+  "market": "HK",
+  "origin": "2026-12-03",
+  "horizon": "h5",
+  "expiry": "2026-12-10",
+  "band": [
+    14.0823,
+    15.0953
+  ],
+  "width_pct": 6.95,
+  "close_at_expiry": 14.28,
+  "covered": true,
+  "miss_side": null,
+  "touched_low": false,
+  "touched_high": false,
+  "support_s20": 13.89,
+  "support_touched": false,
+  "support_held": true,
+  "stop": 14.0789,
+  "stop_triggered": false,
+  "after_stop": null,
+  "tier_at_issue": "yellow",
+  "fwd_return_pct": -2.06,
+  "max_drawdown_pct": -3.16,
+  "scored_at": "2026-12-21T18:09:31+08:00",
+  "source": "https://finance.yahoo.com/quote/2823.HK/history/"
+}

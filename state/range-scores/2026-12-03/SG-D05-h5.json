@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "SG-D05",
+  "market": "SG",
+  "origin": "2026-12-03",
+  "horizon": "h5",
+  "expiry": "2026-12-10",
+  "band": [
+    64.7801,
+    68.5739
+  ],
+  "width_pct": 5.69,
+  "close_at_expiry": 64.84,
+  "covered": true,
+  "miss_side": null,
+  "touched_low": true,
+  "touched_high": false,
+  "support_s20": 65.1,
+  "support_touched": true,
+  "support_held": false,
+  "stop": 64.4356,
+  "stop_triggered": true,
+  "after_stop": "收回止损位（被洗出）",
+  "tier_at_issue": "yellow",
+  "fwd_return_pct": -2.72,
+  "max_drawdown_pct": -3.38,
+  "scored_at": "2026-12-21T18:09:31+08:00",
+  "source": "https://finance.yahoo.com/quote/D05.SI/history/"
+}
