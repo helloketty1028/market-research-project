@@ -1,0 +1,29 @@
+{
+  "model_output": {
+    "id": "SG-D05",
+    "session": "2026-12-21",
+    "previous_session": "2026-12-18",
+    "version": "oc-sign-v1",
+    "p_up": 0.5555555555555556,
+    "base": 0.5544554455445545,
+    "history_days": 100,
+    "matches": 43
+  },
+  "issued_at": "2026-12-21T08:04:00+08:00",
+  "cutoff": "2026-12-21T08:04:00+08:00",
+  "market_open": "2026-12-21T09:00:00+08:00 (SGX)",
+  "data": {
+    "source": "Yahoo Finance daily OHLC via history/SG-D05/risk_bars.csv",
+    "url": "https://finance.yahoo.com/quote/D05.SI/history/",
+    "range": [
+      "2026-07-29",
+      "2026-12-18"
+    ],
+    "n": 100,
+    "calendar_continuous": true
+  },
+  "rationale": "Pure statistical oc-sign-v1 frequency estimate (conditional on previous session's open->close sign). No news adjustment.",
+  "risks": "Monday after weekend; US Fri close +1.96% QQQ; holiday-thinned week (HK/SG half-day 12-24).",
+  "invalidation": "Gap open far outside prior range or trading halt; model is a trial frequency estimate pending forward test.",
+  "seal_commit": null
+}
