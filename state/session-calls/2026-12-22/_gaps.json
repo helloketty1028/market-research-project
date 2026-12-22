@@ -1,0 +1,5 @@
+{
+ "HK-02823": "not sealed: missing validated daily bars ['2026-12-18', '2026-12-21']; Yahoo daily close null, Stooq connection reset (checked 2026-12-22 08:04 SGT)",
+ "HK-03067": "not sealed: missing validated daily bars ['2026-12-18', '2026-12-21']; Yahoo daily close null, Stooq connection reset (checked 2026-12-22 08:04 SGT)",
+ "_note_calendar_SG": "Added after sealing, before the 09:00 SGT open: sealed SG-D05 and SG-C6L files say calendar_continuous=true, but history/ sessions.csv excludes 2026-11-23, on which Yahoo now shows normal SGX bars. Rerun with that bar: SG-D05 p_up 0.561/base 0.564 (sealed 0.544/0.554); SG-C6L 0.446/0.446 (sealed 0.436/0.455). Directions unchanged. Sealed files were not modified and are the ones to score."
+}

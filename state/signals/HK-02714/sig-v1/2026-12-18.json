@@ -1,0 +1,45 @@
+{
+  "id": "HK-02714",
+  "symbol": "02714",
+  "currency": "HKD",
+  "model": "sig-v1",
+  "sessions": 214,
+  "first_date": "2026-02-06",
+  "last_date": "2026-12-18",
+  "cost_per_side": 0.002,
+  "history_sha256": "954beec31144536909e73a348fa39bc53914b5ad24294ec0d9ef51892627bdf2",
+  "basis": "signals: split-adjusted risk_bars; returns: total_return.csv",
+  "status": "insufficient_history",
+  "reason": "仅 214 个交易日，少于 240（200 日预热 + 40 日评估）",
+  "current": {
+    "date": "2026-12-18",
+    "close": 37.56,
+    "sma5": 38.69200000000001,
+    "sma20": 38.84400000000001,
+    "sma50": 38.09959999999999,
+    "sma200": 37.088199999999986,
+    "rsi14": 39.84659697974421,
+    "atr14": 1.1449855136783518,
+    "ma5_20": {
+      "state": false,
+      "last_change": "2026-12-18",
+      "sessions_since": 0
+    },
+    "ma50_200": {
+      "state": true,
+      "last_change": null,
+      "sessions_since": null
+    },
+    "above200": {
+      "state": true,
+      "last_change": null,
+      "sessions_since": null
+    },
+    "vs_sma200": 0.01272102717306356,
+    "rsi_state": "中性",
+    "atr_stop": 35.270028972643296,
+    "atr_stop_pct": -0.06096834471130733
+  },
+  "quote_archived": true,
+  "issued_at": "2026-12-19T23:04:46.672830+08:00"
+}

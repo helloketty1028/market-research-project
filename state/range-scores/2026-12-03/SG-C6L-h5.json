@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "SG-C6L",
+  "market": "SG",
+  "origin": "2026-12-03",
+  "horizon": "h5",
+  "expiry": "2026-12-10",
+  "band": [
+    6.1873,
+    6.7239
+  ],
+  "width_pct": 8.32,
+  "close_at_expiry": 6.74,
+  "covered": false,
+  "miss_side": "above",
+  "touched_low": false,
+  "touched_high": true,
+  "support_s20": 6.39,
+  "support_touched": true,
+  "support_held": true,
+  "stop": 6.1391,
+  "stop_triggered": false,
+  "after_stop": null,
+  "tier_at_issue": "red",
+  "fwd_return_pct": 4.5,
+  "max_drawdown_pct": -2.17,
+  "scored_at": "2026-12-21T18:09:31+08:00",
+  "source": "https://finance.yahoo.com/quote/C6L.SI/history/"
+}

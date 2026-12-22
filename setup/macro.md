@@ -18,6 +18,13 @@
 | 板块与广度 | Yahoo 11 只 SPDR 板块 ETF | Finviz 网页（仅补充） | 广度代理 = 收盘高于 50 日线的板块数 |
 | 银行股 | Yahoo `KRE` | — | 场景 4 的“银行股暴跌” |
 
+**取数补充（2026-12-22，不改 scn-v1 / rng-v1 的规则和阈值）**
+- FRED 用普通脚本标识访问（浏览器式 User-Agent 会一直不响应），失败重试一次。
+- 快照的 `reference.futures`（ES、NQ）只作盘前参考，不参与场景判断。
+- Yahoo 正式日线为空的中间日期，用 5 分钟线合成开高低收，存 `state/intraday/<id>/<日期>.json`（供应商只保留约 60 天）。合成值是近似值，可能缺开盘/收盘竞价：只用于区间计算和窗口内高低点，记录里标 `composite_5m_sessions`；不作起点价或到期收盘价，不写入 history/ 和行情归档，不用于 oc-sign-v1。
+- 日历库未覆盖的年份用 `config/calendar-supplement.json`（目前 SG、CN 的 2027 年，状态 provisional）。上交所、新交所公布正式安排后核对，再运行 `python scripts/history.py calendar --id <id>`。
+- 封存时缺到期日的区间，打分时按场次数推算到期日并写 `expiry_note`，封存文件不改。
+
 MSN、Finviz、TradingView、PortfoliosLab 页面常拦截脚本，只作补充阅读，不作打分输入。Alpha Vantage 免费额度只留给 QQQ 报价。
 
 ## 二、五档场景（scn-v1，`python scripts/macro.py classify`）

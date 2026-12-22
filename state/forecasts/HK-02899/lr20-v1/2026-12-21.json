@@ -1,0 +1,18 @@
+{
+  "model_probability": null,
+  "baseline": 0.5551908083709479,
+  "test_windows": 109,
+  "brier": 0.2555610973503332,
+  "baseline_brier": 0.2550401395546723,
+  "date": "2026-12-21",
+  "issued_at": "2026-12-22T08:06:11.129232+08:00",
+  "symbol": "02899",
+  "id": "HK-02899",
+  "currency": "HKD",
+  "horizon": 20,
+  "model": "lr20-v1",
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, 2899.HK, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "calendar_source": "exchange_calendars 4.13.3 XHKG",
+  "history_sha256": "7ce2392ac1e83ff2c8bdb9eaae55a3bee684ede5d44bbb151f5eb244872041e0"
+}

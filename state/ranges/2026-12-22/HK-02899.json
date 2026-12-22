@@ -1,0 +1,75 @@
+{
+  "version": "rng-v1",
+  "id": "HK-02899",
+  "market": "HK",
+  "currency": "HKD",
+  "origin": "2026-12-22",
+  "close": 24.62,
+  "sigma_daily": 0.02794,
+  "sigma_ewma": 0.02438,
+  "sigma_252": 0.0311,
+  "confidence": 0.8,
+  "bands": {
+    "h5": {
+      "sessions": 5,
+      "expiry": "2026-12-30",
+      "low": 22.7255,
+      "high": 26.6724,
+      "width_pct": 16.03,
+      "note": null
+    },
+    "h21": {
+      "sessions": 21,
+      "expiry": "2027-01-22",
+      "low": 20.894,
+      "high": 29.0104,
+      "width_pct": 32.97,
+      "note": null
+    },
+    "h63": {
+      "sessions": 63,
+      "expiry": "2027-03-25",
+      "low": 18.529,
+      "high": 32.7133,
+      "width_pct": 57.61,
+      "note": null
+    }
+  },
+  "atr14": 0.9282,
+  "stop": 22.7635,
+  "support": {
+    "s20": 22.48,
+    "s60": 22.3
+  },
+  "resistance": {
+    "r20": 25.9,
+    "r60": 33.9
+  },
+  "sma50": 26.7776,
+  "sma200": 32.4666,
+  "dd_252": -47.59,
+  "vol_pct_3y": 35,
+  "vol_21d_daily": 0.02339,
+  "staged_buys": [
+    {
+      "weight": 0.3,
+      "price": 22.48
+    },
+    {
+      "weight": 0.3,
+      "price": 21.5518
+    },
+    {
+      "weight": 0.4,
+      "price": 20.6235
+    }
+  ],
+  "market_tier": "yellow",
+  "disclaimer": "区间基于历史波动率，是统计参考，不是买卖建议；价位可能被跌穿或突破。",
+  "issued_at": "2026-12-22T18:09:04+08:00",
+  "data": {
+    "archived_last": "2026-12-21",
+    "vendor": "Yahoo Finance 2899.HK",
+    "url": "https://finance.yahoo.com/quote/2899.HK/history/"
+  }
+}

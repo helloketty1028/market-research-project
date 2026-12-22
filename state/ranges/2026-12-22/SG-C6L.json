@@ -1,0 +1,75 @@
+{
+  "version": "rng-v1",
+  "id": "SG-C6L",
+  "market": "SG",
+  "currency": "SGD",
+  "origin": "2026-12-22",
+  "close": 6.79,
+  "sigma_daily": 0.01587,
+  "sigma_ewma": 0.01869,
+  "sigma_252": 0.01242,
+  "confidence": 0.8,
+  "bands": {
+    "h5": {
+      "sessions": 5,
+      "expiry": "2026-12-30",
+      "low": 6.4881,
+      "high": 7.1059,
+      "width_pct": 9.1,
+      "note": null
+    },
+    "h21": {
+      "sessions": 21,
+      "expiry": null,
+      "low": 6.1858,
+      "high": 7.4532,
+      "width_pct": 18.67,
+      "note": "sessions.csv 未覆盖到期日，需运行 history.py calendar"
+    },
+    "h63": {
+      "sessions": 63,
+      "expiry": null,
+      "low": 5.7778,
+      "high": 7.9795,
+      "width_pct": 32.42,
+      "note": "sessions.csv 未覆盖到期日，需运行 history.py calendar"
+    }
+  },
+  "atr14": 0.1607,
+  "stop": 6.4686,
+  "support": {
+    "s20": 6.31,
+    "s60": 6.31
+  },
+  "resistance": {
+    "r20": 7.1,
+    "r60": 7.25
+  },
+  "sma50": 6.7748,
+  "sma200": 6.8705,
+  "dd_252": -14.27,
+  "vol_pct_3y": 94,
+  "vol_21d_daily": 0.021,
+  "staged_buys": [
+    {
+      "weight": 0.3,
+      "price": 6.31
+    },
+    {
+      "weight": 0.3,
+      "price": 6.1493
+    },
+    {
+      "weight": 0.4,
+      "price": 5.9886
+    }
+  ],
+  "market_tier": "red",
+  "disclaimer": "区间基于历史波动率，是统计参考，不是买卖建议；价位可能被跌穿或突破。",
+  "issued_at": "2026-12-22T18:09:05+08:00",
+  "data": {
+    "archived_last": "2026-12-21",
+    "vendor": "Yahoo Finance C6L.SI",
+    "url": "https://finance.yahoo.com/quote/C6L.SI/history/"
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "HK-02714",
+  "session": "2026-12-21",
+  "version": "oc-sign-v1",
+  "actual_up": 1,
+  "open_to_close": 0.0010649627263046302,
+  "high_from_open": 0.004259850905218299,
+  "low_from_open": -0.02609158679446233,
+  "intraday_range": 0.030351437699680524,
+  "hit": 1,
+  "brier": 0.19963784517881392,
+  "base_brier": 0.2165473973139888
+ },
+ "actual": {
+  "id": "HK-02714",
+  "date": "2026-12-21",
+  "open": 37.56,
+  "high": 37.72,
+  "low": 36.58,
+  "close": 37.6
+ },
+ "forecast_file": "state/session-calls/2026-12-21/HK-02714.json",
+ "forecast_commit": "1dc7267",
+ "scored_at": "2026-12-21T18:09:28+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar (exchange-local date), https://finance.yahoo.com/quote/2714.HK/history/"
+}

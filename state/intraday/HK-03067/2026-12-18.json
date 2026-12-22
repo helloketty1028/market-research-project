@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "open": "7.525",
+  "high": "7.585",
+  "low": "7.39",
+  "close": "7.425",
+  "bars_5m": 65,
+  "source": "Yahoo 5m composite",
+  "approximate": true,
+  "currency": "HKD",
+  "url": "https://finance.yahoo.com/quote/3067.HK/",
+  "fetched_at": "2026-12-22T18:16:54+08:00"
+}

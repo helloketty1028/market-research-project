@@ -58,9 +58,30 @@ def write_json(path, value):
 def exchange_sessions(market, start, end):
     import exchange_calendars as xcals  # setup-time dependency only
     cal = xcals.get_calendar(CALENDARS[market], start=max(start, date(1990, 1, 1)).isoformat())
-    end = min(end, cal.last_session.date())
-    return [d.date() for d in cal.sessions_in_range(start.isoformat(), end.isoformat())], \
-        f"exchange_calendars {xcals.__version__} {CALENDARS[market]}"
+    last = cal.last_session.date()
+    days = [d.date() for d in cal.sessions_in_range(start.isoformat(), min(end, last).isoformat())]
+    source = f"exchange_calendars {xcals.__version__} {CALENDARS[market]}"
+    extra, note = supplement(market, last, end)
+    return days + extra, source + note
+
+
+def supplement(market, after, end, path=None):
+    """Weekdays minus the closures in config/calendar-supplement.json, only for years the library does not cover."""
+    path = path or ROOT / "config" / "calendar-supplement.json"
+    entry = json.loads(path.read_text(encoding="utf-8")).get(market, {}) if path.exists() else {}
+    days, used = [], []
+    for year in range(after.year + (after.month == 12), end.year + 1):
+        info = entry.get(str(year))
+        if not info:
+            break  # never guess a year without a listed source
+        closed = set(info["closed"])
+        d = max(after + timedelta(days=1), date(year, 1, 1))
+        while d <= min(end, date(year, 12, 31)):
+            if d.weekday() < 5 and d.isoformat() not in closed:
+                days.append(d)
+            d += timedelta(days=1)
+        used.append(f"{year} {info['status']}")
+    return days, f"; config/calendar-supplement.json ({', '.join(used)})" if used else ""
 
 
 def history_symbol(asset):

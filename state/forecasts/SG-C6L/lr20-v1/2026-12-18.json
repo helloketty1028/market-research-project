@@ -1,0 +1,18 @@
+{
+  "model_probability": null,
+  "baseline": 0.5167002012072435,
+  "test_windows": 111,
+  "brier": 0.26687304818221214,
+  "baseline_brier": 0.26089992202816453,
+  "date": "2026-12-18",
+  "issued_at": "2026-12-19T23:04:32.274362+08:00",
+  "symbol": "C6L",
+  "id": "SG-C6L",
+  "currency": "SGD",
+  "horizon": 20,
+  "model": "lr20-v1",
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, C6L.SI, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "calendar_source": "exchange_calendars 4.13.3 XSES",
+  "history_sha256": "7f94d41673f9fff5168f07153e71df5fd7d52c1199e2c37b87fab24cfbe60c62"
+}
