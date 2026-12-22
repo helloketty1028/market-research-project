@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UA = {"User-Agent": "Mozilla/5.0 (research script)"}
+INTRADAY = ROOT / "state" / "intraday"
 YAHOO_HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
 
 
@@ -38,10 +39,16 @@ def yahoo_bars(symbol, start=None, end=None, currency=None):
     """Daily bars from the Yahoo Finance chart API. close is split-adjusted, adjclose also dividend-adjusted."""
     start = start or date.today() - timedelta(days=45)
     end = end or date.today() + timedelta(days=1)
-    query = urllib.parse.urlencode(dict(
+    result = _yahoo_chart(symbol, dict(
         period1=int(datetime(start.year, start.month, start.day, tzinfo=timezone.utc).timestamp()),
         period2=int(datetime(end.year, end.month, end.day, tzinfo=timezone.utc).timestamp()),
-        interval="1d", events="div,split", includeAdjustedClose="true"))
+        interval="1d", events="div,split", includeAdjustedClose="true"), currency)
+    return _daily_rows(symbol, result)
+
+
+def _yahoo_chart(symbol, params, currency=None):
+    """One chart API result, checked for granularity and currency; query1 then query2."""
+    query = urllib.parse.urlencode(params)
     errors = []
     for host in YAHOO_HOSTS:
         url = f"https://{host}/v8/finance/chart/{urllib.parse.quote(symbol)}?{query}"
@@ -58,10 +65,15 @@ def yahoo_bars(symbol, start=None, end=None, currency=None):
         raise RuntimeError(f"Yahoo error: {chart.get('error')}")
     result = chart["result"][0]
     meta = result["meta"]
-    if meta.get("dataGranularity") != "1d":
-        raise RuntimeError(f"Yahoo returned granularity {meta.get('dataGranularity')}, not 1d")
+    if meta.get("dataGranularity") != params["interval"]:
+        raise RuntimeError(f"Yahoo returned granularity {meta.get('dataGranularity')}, not {params['interval']}")
     if currency and meta.get("currency") != currency:
         raise RuntimeError(f"Currency {meta.get('currency')} differs from watchlist {currency}")
+    return result
+
+
+def _daily_rows(symbol, result):
+    meta = result["meta"]
     quote = result["indicators"]["quote"][0]
     adj = (result["indicators"].get("adjclose") or [{}])[0].get("adjclose")
     offset = meta.get("gmtoffset", 0)
@@ -84,6 +96,62 @@ def yahoo_bars(symbol, start=None, end=None, currency=None):
     return dedupe(bars), dict(url=f"https://finance.yahoo.com/quote/{symbol}/history/", currency=meta.get("currency"),
                               name=meta.get("longName") or meta.get("shortName"), exchange=meta.get("fullExchangeName"),
                               placeholders=placeholders)
+
+
+def yahoo_intraday_days(symbol, days, currency=None):
+    """OHLC composed from Yahoo 5-minute bars for completed past sessions. {date: record}
+
+    An approximation: the opening/closing auction can be missing, so values may differ slightly from the official
+    daily bar. Callers must label it and must not archive it as an official close. Yahoo keeps about 60 days.
+    """
+    wanted = {d for d in days if 0 < (date.today() - date.fromisoformat(d)).days <= 55}
+    if not wanted:
+        return {}
+    first, last = date.fromisoformat(min(wanted)), date.fromisoformat(max(wanted))
+    result = _yahoo_chart(symbol, dict(
+        period1=int(datetime(first.year, first.month, first.day, tzinfo=timezone.utc).timestamp()) - 86400,
+        period2=int(datetime(last.year, last.month, last.day, tzinfo=timezone.utc).timestamp()) + 2 * 86400,
+        interval="5m", includePrePost="false"), currency)
+    quote, offset = result["indicators"]["quote"][0], result["meta"].get("gmtoffset", 0)
+    out = {}
+    for i, stamp in enumerate(result.get("timestamp") or []):
+        o, h, l, c = (quote[k][i] for k in ("open", "high", "low", "close"))
+        day = datetime.fromtimestamp(stamp + offset, timezone.utc).date().isoformat()
+        if day not in wanted or None in (o, h, l, c):
+            continue
+        rec = out.setdefault(day, dict(date=day, open=o, high=h, low=l, close=c, bars_5m=0))
+        rec.update(high=max(rec["high"], h), low=min(rec["low"], l), close=c, bars_5m=rec["bars_5m"] + 1)
+    for rec in out.values():
+        rec.update({k: _num(rec[k]) for k in ("open", "high", "low", "close")})
+        rec.update(source="Yahoo 5m composite", approximate=True, currency=result["meta"].get("currency"),
+                   url=f"https://finance.yahoo.com/quote/{symbol}/")
+    return out
+
+
+def gap_bars(instrument_id, symbol, days, currency=None):
+    """5-minute composites for `days`, kept in state/intraday/ because the vendor drops them after ~60 days."""
+    folder, out, todo = INTRADAY / instrument_id, {}, []
+    for day in sorted(days):
+        path = folder / f"{day}.json"
+        if path.exists():
+            out[day] = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            todo.append(day)
+    for day, rec in yahoo_intraday_days(symbol, todo, currency).items() if todo else ():
+        rec["fetched_at"] = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{day}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        out[day] = rec
+    return out
+
+
+def yahoo_last(symbol):
+    """Latest traded price of an instrument that is still trading (futures). Reference only."""
+    meta = _yahoo_chart(symbol, dict(range="1d", interval="5m"))["meta"]
+    price, prev = meta["regularMarketPrice"], meta.get("previousClose") or meta.get("chartPreviousClose")
+    return dict(price=price, as_of=datetime.fromtimestamp(meta["regularMarketTime"], timezone.utc).isoformat(timespec="seconds"),
+                previous_close=prev, chg_pct=None if not prev else round((price / prev - 1) * 100, 2),
+                url=f"https://finance.yahoo.com/quote/{urllib.parse.quote(symbol)}/")
 
 
 def stooq_bars(symbol, **_):

@@ -2,7 +2,7 @@
   "basis": "total_return",
   "source": "Yahoo Finance chart API v8, C6L.SI, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
   "price_source": "Yahoo Finance chart API v8, C6L.SI, close/low (split-adjusted, not dividend-adjusted)",
-  "calendar_source": "exchange_calendars 4.13.3 XSES",
+  "calendar_source": "exchange_calendars 4.13.3 XSES; config/calendar-supplement.json (2027 provisional)",
   "currency": "SGD",
   "vendor_name": "Singapore Airlines Limited",
   "vendor_exchange": "SES",
@@ -29,5 +29,6 @@
       "corrected_at": "2026-12-22T09:32:27+08:00",
       "reason": "Vendor bar was missing at the 2026-11-28 backfill and is now available; inserted with user approval. Records sealed or scored before this correction were not changed."
     }
-  ]
+  ],
+  "calendar_extended_at": "2026-12-22T18:16:19+08:00"
 }

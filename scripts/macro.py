@@ -33,6 +33,9 @@ VERSION = "scn-v1"
 BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                             "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
               "Accept": "application/json,text/csv,text/html;q=0.9,*/*;q=0.8"}
+# FRED leaves requests with a browser-like User-Agent hanging (checked 2026-12-22); identify as a plain script.
+FRED_UA = {"User-Agent": f"Python-urllib/{sys.version_info[0]}.{sys.version_info[1]}", "Accept": "text/csv"}
+FUTURES = {"ES": "ES=F", "NQ": "NQ=F"}  # reference only, never read by criteria()
 YAHOO = {"SPX": "^GSPC", "VIX": "^VIX", "VIX3M": "^VIX3M", "HYG": "HYG", "JNK": "JNK", "IWM": "IWM",
          "SPY": "SPY", "RSP": "RSP", "DXY": "DX-Y.NYB", "TNX": "^TNX", "KRE": "KRE"}
 SECTORS = {"XLK": "科技", "XLF": "金融", "XLV": "医疗", "XLY": "可选消费", "XLC": "通信", "XLI": "工业",
@@ -75,7 +78,11 @@ def fetch_yahoo(symbol, days=420):
 def fetch_fred(series, days=120):
     start = (date.today() - timedelta(days=days)).isoformat()
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}"
-    text = _get(url)
+    try:
+        text = _get(url, FRED_UA, timeout=15)
+    except OSError:  # URLError and timeouts: one retry
+        time.sleep(2)
+        text = _get(url, FRED_UA, timeout=15)
     rows = list(csv.DictReader(io.StringIO(text)))
     if not rows or series not in rows[0]:
         raise RuntimeError(f"FRED did not return CSV ({text[:60].strip()!r})")
@@ -190,6 +197,12 @@ def fetch(args):
         snap["sources"]["FNG"] = ind["FNG"]["url"]
     except Exception as exc:
         snap["errors"]["FNG"] = f"CNN Fear & Greed: {str(exc)[:200]}（Data unavailable，可由任务用网页核对后手工补入 manual.FNG 并注明链接）"
+    snap["reference"] = dict(note="期货为盘前参考，不参与 scn-v1 场景判断", futures={})
+    for key, symbol in FUTURES.items():
+        try:
+            snap["reference"]["futures"][key] = marketdata.yahoo_last(symbol)
+        except Exception as exc:
+            snap["errors"][f"{key}_futures"] = f"Yahoo {symbol}: {str(exc)[:200]}"
     # Cross-checks: the scripted value wins only when its date is not older than the fallback's.
     if "VIX" not in ind and "VIXCLS" in ind:
         ind["VIX_fallback"] = dict(source="FRED VIXCLS", **ind["VIXCLS"])

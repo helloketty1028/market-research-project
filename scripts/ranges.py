@@ -78,6 +78,23 @@ def load_bars(asset, fetch=True):
                     raise RuntimeError(f"{key} {b['date']}: vendor bar is not in sessions.csv")
                 bars.append(dict(date=b["date"], open=float(b["open"]), high=float(b["high"]),
                                  low=float(b["low"]), close=float(b["close"])))
+        # Days inside the series with no official daily bar: use a labelled 5-minute composite, in memory only.
+        # The newest bar is never composed, so an origin close is always an official one.
+        have = {b["date"] for b in bars}
+        recent = bars[-15:][0]["date"]
+        gaps = {d for d in list(sessions) + meta.get("placeholders", []) if recent < d < bars[-1]["date"] and d not in have}
+        gaps |= {p.stem for p in (marketdata.INTRADAY / key).glob("*.json")
+                 if bars[0]["date"] < p.stem < bars[-1]["date"] and p.stem not in have}
+        if gaps:
+            try:
+                filled = marketdata.gap_bars(key, symbol, gaps, asset["currency"])
+            except Exception as exc:  # the gap stays listed under missing_sessions
+                filled, notes["composite_error"] = {}, str(exc)[:200]
+            for d, rec in filled.items():
+                bars.append(dict(date=d, composite=True, **{k: float(rec[k]) for k in ("open", "high", "low", "close")}))
+            bars.sort(key=lambda b: b["date"])
+            if filled:
+                notes["composite_5m_sessions"] = sorted(filled)
     expected = [d for d in sessions if bars[0]["date"] <= d <= bars[-1]["date"]]
     have = {b["date"] for b in bars}
     missing = [d for d in expected if d not in have]
@@ -194,7 +211,7 @@ def score(args):
             continue
         for key, band in rec["bands"].items():
             out = SCORED / rec["origin"] / f"{rec['id']}-{key}.json"
-            if out.exists() or not band["expiry"]:
+            if out.exists():
                 continue
             if rec["id"] not in cache:
                 try:
@@ -205,19 +222,30 @@ def score(args):
             if isinstance(got, Exception):
                 pending.append(dict(id=rec["id"], origin=rec["origin"], horizon=key, reason=str(got)[:200]))
                 continue
-            bars, _, notes = got
+            bars, sessions, notes = got
             by = {b["date"]: b for b in bars}
-            if band["expiry"] > bars[-1]["date"]:
+            expiry = band["expiry"]
+            if not expiry:  # sealed before sessions.csv reached the expiry: count sessions now, file untouched
+                n = sessions.index(rec["origin"]) + band["sessions"] if rec["origin"] in sessions else len(sessions)
+                if n >= len(sessions):
+                    pending.append(dict(id=rec["id"], origin=rec["origin"], horizon=key, reason="sessions.csv 未覆盖到期日"))
+                    continue
+                expiry = sessions[n]
+            if expiry > bars[-1]["date"]:
                 continue  # not expired yet
-            window = [b for b in bars if rec["origin"] < b["date"] <= band["expiry"]]
-            if band["expiry"] not in by or len(window) != band["sessions"]:
+            window = [b for b in bars if rec["origin"] < b["date"] <= expiry]
+            composite = [b["date"] for b in window if b.get("composite")]
+            if expiry in composite:
+                pending.append(dict(id=rec["id"], origin=rec["origin"], horizon=key, reason="到期日只有 5 分钟合成价，待正式日线"))
+                continue
+            if expiry not in by or len(window) != band["sessions"]:
                 pending.append(dict(id=rec["id"], origin=rec["origin"], horizon=key, reason="到期日或区间内行情缺失，待补评"))
                 continue
-            end = by[band["expiry"]]["close"]
+            end = by[expiry]["close"]
             lo, hi = min(b["low"] for b in window), max(b["high"] for b in window)
             stop_hit = lo <= rec["stop"]
             result = dict(version=VERSION, id=rec["id"], market=rec["market"], origin=rec["origin"], horizon=key,
-                          expiry=band["expiry"], band=[band["low"], band["high"]], width_pct=band["width_pct"],
+                          expiry=expiry, band=[band["low"], band["high"]], width_pct=band["width_pct"],
                           close_at_expiry=end, covered=band["low"] <= end <= band["high"],
                           miss_side=None if band["low"] <= end <= band["high"] else ("below" if end < band["low"] else "above"),
                           touched_low=lo <= band["low"], touched_high=hi >= band["high"],
@@ -228,6 +256,10 @@ def score(args):
                           tier_at_issue=rec["market_tier"], fwd_return_pct=round((end / rec["close"] - 1) * 100, 2),
                           max_drawdown_pct=min(0.0, round((lo / rec["close"] - 1) * 100, 2)),
                           scored_at=datetime.now(SGT).isoformat(timespec="seconds"), source=notes.get("url"))
+            if not band["expiry"]:
+                result["expiry_note"] = "封存时日历未覆盖，到期日按 sessions.csv 场次数推算"
+            if composite:
+                result["composite_5m_sessions"] = composite  # touch/drawdown fields use approximate highs and lows
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             done.append(dict(id=rec["id"], origin=rec["origin"], horizon=key, covered=result["covered"],
