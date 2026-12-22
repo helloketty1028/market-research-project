@@ -1,0 +1,30 @@
+{
+ "model_output": {
+  "id": "US-QQQ",
+  "session": "2026-12-22",
+  "previous_session": "2026-12-21",
+  "version": "oc-sign-v1",
+  "p_up": 0.4074074074074074,
+  "base": 0.4752475247524752,
+  "history_days": 100,
+  "matches": 52
+ },
+ "issued_at": "2026-12-22T18:08:39+08:00",
+ "cutoff": "2026-12-22T18:08:39+08:00",
+ "market_open": "2026-12-22T09:30:00-05:00 (NYSE/Nasdaq regular session; = 2026-12-22T22:30:00+08:00)",
+ "data": {
+  "source": "Alpha Vantage TIME_SERIES_DAILY compact (raw, unadjusted OHLC) via MCP; closes compared with history/US-QQQ/risk_bars.csv (Yahoo) on common dates",
+  "url": "https://www.alphavantage.co/documentation/#daily",
+  "range": [
+   "2026-07-31",
+   "2026-12-21"
+  ],
+  "n": 100,
+  "calendar_continuous": true,
+  "calendar": "history/US-QQQ/sessions.csv"
+ },
+ "rationale": "Pure statistical oc-sign-v1 frequency estimate: prior session 2026-12-21 was not up open->close (679.905->677.99); conditional rate 0.407 (52 matches) vs base 0.475. No news adjustment.",
+ "risks": "Holiday-shortened week (US early close 12-24, closed 12-25) -> thin liquidity; GDP/PCE due 12-23 08:30 ET; 10Y at 5.01% (12-21).",
+ "invalidation": "Large overnight gap from macro/geopolitical headline or index-heavyweight news before 09:30 ET; model is a trial frequency estimate pending forward test.",
+ "seal_commit": null
+}
