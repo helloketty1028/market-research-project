@@ -1,0 +1,75 @@
+{
+  "version": "rng-v1",
+  "id": "US-QQQ",
+  "market": "US",
+  "currency": "USD",
+  "origin": "2026-12-21",
+  "close": 677.99,
+  "sigma_daily": 0.01941,
+  "sigma_ewma": 0.02276,
+  "sigma_252": 0.01536,
+  "confidence": 0.8,
+  "bands": {
+    "h5": {
+      "sessions": 5,
+      "expiry": "2026-12-29",
+      "low": 641.2986,
+      "high": 716.7807,
+      "width_pct": 11.13,
+      "note": null
+    },
+    "h21": {
+      "sessions": 21,
+      "expiry": "2027-01-22",
+      "low": 604.9283,
+      "high": 759.8759,
+      "width_pct": 22.85,
+      "note": null
+    },
+    "h63": {
+      "sessions": 63,
+      "expiry": "2027-03-24",
+      "low": 556.4846,
+      "high": 826.0254,
+      "width_pct": 39.76,
+      "note": null
+    }
+  },
+  "atr14": 17.1303,
+  "stop": 643.7293,
+  "support": {
+    "s20": 607.74,
+    "s60": 606.23
+  },
+  "resistance": {
+    "r20": 681.6039,
+    "r60": 762.86
+  },
+  "sma50": 676.6674,
+  "sma200": 687.5323,
+  "dd_252": -11.13,
+  "vol_pct_3y": 96,
+  "vol_21d_daily": 0.02653,
+  "staged_buys": [
+    {
+      "weight": 0.3,
+      "price": 607.74
+    },
+    {
+      "weight": 0.3,
+      "price": 590.6097
+    },
+    {
+      "weight": 0.4,
+      "price": 573.4793
+    }
+  ],
+  "market_tier": "red",
+  "disclaimer": "区间基于历史波动率，是统计参考，不是买卖建议；价位可能被跌穿或突破。",
+  "issued_at": "2026-12-22T08:05:35+08:00",
+  "data": {
+    "archived_last": "2026-12-18",
+    "vendor": "Yahoo Finance QQQ",
+    "url": "https://finance.yahoo.com/quote/QQQ/history/"
+  }
+}

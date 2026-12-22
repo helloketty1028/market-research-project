@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "US-QQQ",
+  "session": "2026-12-21",
+  "version": "oc-sign-v1",
+  "actual_up": 0,
+  "open_to_close": -0.0028165699619798756,
+  "high_from_open": 0.0024987314404218974,
+  "low_from_open": -0.01025878615394804,
+  "intraday_range": 0.012757517594369806,
+  "hit": 0,
+  "brier": 0.3036234902124114,
+  "base_brier": 0.22586020978335455
+ },
+ "actual": {
+  "id": "US-QQQ",
+  "date": "2026-12-21",
+  "open": 679.905,
+  "high": 681.6039,
+  "low": 672.93,
+  "close": 677.99
+ },
+ "forecast_file": "state/session-calls/2026-12-21/US-QQQ.json",
+ "forecast_commit": "d45ed75",
+ "scored_at": "2026-12-22T08:05:36+08:00",
+ "actual_source": "Alpha Vantage TIME_SERIES_DAILY compact (raw OHLC), https://www.alphavantage.co/documentation/#daily"
+}

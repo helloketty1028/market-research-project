@@ -1,0 +1,18 @@
+{
+  "version": "scn-v1",
+  "session": "2026-12-21",
+  "horizon_sessions": 1,
+  "expiry": "2026-12-21",
+  "scenario": 2,
+  "match": "best_fit",
+  "spx_origin": 7301.3301,
+  "spx_close": 7349.1602,
+  "fwd_return": 0.66,
+  "max_drawdown": 0.0,
+  "vix_max": 17.0,
+  "scored_at": "2026-12-22T08:06:10+08:00",
+  "source": "https://finance.yahoo.com/quote/%5EGSPC/history/",
+  "scenario_after": 2,
+  "persisted": true,
+  "match_after": "best_fit"
+}
