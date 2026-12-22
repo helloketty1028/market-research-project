@@ -1,0 +1,30 @@
+{
+  "model_output": {
+    "id": "HK-02899",
+    "session": "2026-12-22",
+    "previous_session": "2026-12-21",
+    "version": "oc-sign-v1",
+    "p_up": 0.5283018867924528,
+    "base": 0.48514851485148514,
+    "history_days": 100,
+    "matches": 51
+  },
+  "issued_at": "2026-12-22T08:04:37+08:00",
+  "cutoff": "2026-12-22T08:04:37+08:00",
+  "market_open": "2026-12-22T09:30:00+08:00 (HKEX)",
+  "data": {
+    "source": "Yahoo Finance daily OHLC: history/HK-02899/risk_bars.csv + fresh chart bars",
+    "url": "https://finance.yahoo.com/quote/2899.HK/history/",
+    "range": [
+      "2026-07-31",
+      "2026-12-21"
+    ],
+    "n": 100,
+    "calendar_continuous": true,
+    "calendar": "history/HK-02899/sessions.csv"
+  },
+  "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-21 open->close 24.96->24.64 (not up). No news adjustment.",
+  "risks": "Holiday-shortened, thin week; US GDP/PCE due 2026-12-23 08:30 ET.",
+  "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+  "seal_commit": null
+}

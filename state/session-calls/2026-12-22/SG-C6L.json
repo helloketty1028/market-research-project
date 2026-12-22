@@ -1,0 +1,30 @@
+{
+  "model_output": {
+    "id": "SG-C6L",
+    "session": "2026-12-22",
+    "previous_session": "2026-12-21",
+    "version": "oc-sign-v1",
+    "p_up": 0.43636363636363634,
+    "base": 0.45544554455445546,
+    "history_days": 100,
+    "matches": 53
+  },
+  "issued_at": "2026-12-22T08:04:37+08:00",
+  "cutoff": "2026-12-22T08:04:37+08:00",
+  "market_open": "2026-12-22T09:00:00+08:00 (SGX)",
+  "data": {
+    "source": "Yahoo Finance daily OHLC: history/SG-C6L/risk_bars.csv + fresh chart bars",
+    "url": "https://finance.yahoo.com/quote/C6L.SI/history/",
+    "range": [
+      "2026-07-30",
+      "2026-12-21"
+    ],
+    "n": 100,
+    "calendar_continuous": true,
+    "calendar": "history/SG-C6L/sessions.csv"
+  },
+  "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-21 open->close 6.79->6.78 (not up). No news adjustment.",
+  "risks": "Holiday-shortened, thin week; US GDP/PCE due 2026-12-23 08:30 ET.",
+  "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+  "seal_commit": null
+}
