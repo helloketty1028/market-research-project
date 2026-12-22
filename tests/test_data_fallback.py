@@ -39,6 +39,37 @@ class Futures(unittest.TestCase):
         self.assertEqual(before, macro.classify(snap))
 
 
+class FearGreed(unittest.TestCase):
+    NOW = datetime(2026, 12, 22, 10, 6, tzinfo=timezone.utc)
+
+    def run_pages(self, *rows, session="2026-12-21"):
+        pages = {f"s{i}": (f"u{i}", r"score (\d+)", r"at (.+? [AP]M) ET", "%b %d, %Y, %I:%M %p", "America/New_York") for i in range(len(rows))}
+        raw = {f"u{i}": f"<p>score <b>{s}</b></p><!-- score 99 --><p>at {t} ET</p>" for i, (s, t) in enumerate(rows)}
+        with mock.patch.object(macro, "FNG_PAGES", pages), mock.patch.object(macro, "_get", lambda u, *a, **k: raw[u]):
+            return macro.fetch_fng_third_party(session, now=self.NOW)
+
+    def test_median_and_label(self):
+        got = self.run_pages((40, "Dec 21, 2026, 04:00 PM"), (42, "Dec 22, 2026, 04:59 AM"), (41, "Dec 21, 2026, 07:00 PM"))
+        self.assertEqual((got["score"], got["rating"], got["source"], got["threshold_sensitive"]), (41, "fear", "third_party", False))
+
+    def test_threshold_flag(self):
+        self.assertTrue(self.run_pages((44, "Dec 21, 2026, 04:00 PM"), (46, "Dec 21, 2026, 04:00 PM"))["threshold_sensitive"])
+
+    def test_rejects(self):
+        ok = (40, "Dec 21, 2026, 04:00 PM")
+        for bad in ((50, ok[1]), (40, "Dec 21, 2026, 09:51 AM"), (40, "Dec 23, 2026, 09:51 AM"), (140, ok[1]), ("x", ok[1])):
+            with self.assertRaises(RuntimeError):
+                self.run_pages(ok, bad)
+
+    def test_real_layouts(self):
+        text = {"fgscore": "<h1>US stocks · CNN</h1> <i>Provider index</i> 44 <b>Fear</b> Market timestamp<!-- --> : Dec 22, 2026, 09:51 AM EST",
+                "finhacker": "Data updated: Dec 22, 2026, 9:53 AM&nbsp;ET The current value of the Fear & Greed Index as of December 22, 2026 is <b>45</b> (neutral)",
+                "worldmonitor": "As of Dec 22, 2026, 12:02 PM UTC, CNN&#39;s Fear &amp; Greed Index reads 42 (Neutral)"}
+        got = {k: macro.parse_fng_page(v, macro.FNG_PAGES[k]) for k, v in text.items()}
+        self.assertEqual({k: v[0] for k, v in got.items()}, dict(fgscore=44, finhacker=45, worldmonitor=42))
+        self.assertEqual(got["worldmonitor"][1].hour, 7)
+
+
 class Intraday(unittest.TestCase):
     def test_compose(self):
         day = date.today() - timedelta(days=3)

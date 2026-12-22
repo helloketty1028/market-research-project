@@ -15,14 +15,18 @@ Rules and thresholds are fixed per version (setup/macro.md). Changing them means
 """
 import argparse
 import csv
+import html
 import io
 import json
 import math
+import re
+import statistics
 import sys
 import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import marketdata  # noqa: E402
@@ -42,6 +46,17 @@ SECTORS = {"XLK": "科技", "XLF": "金融", "XLV": "医疗", "XLY": "可选消�
            "XLP": "必需消费", "XLE": "能源", "XLU": "公用事业", "XLB": "材料", "XLRE": "地产"}
 FRED = {"HY_OAS": "BAMLH0A0HYM2", "DGS10": "DGS10", "VIXCLS": "VIXCLS"}
 CNN_URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata/{start}"
+# Third-party pages that republish CNN's score with a timestamp (user approved 2026-12-22). Public pages only, no APIs.
+# name: (url, regex for the score, regex for the timestamp, timestamp format, timestamp zone)
+FNG_PAGES = {
+    "fgscore": ("https://fgscore.com/en/markets/sp500", r"CNN Provider index (\d{1,3}) (?:Extreme|Fear|Neutral|Greed)",
+                r"Market timestamp ?: (\w{3} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M) E[SD]T", "%b %d, %Y, %I:%M %p", "America/New_York"),
+    "finhacker": ("https://www.finhacker.cz/en/fear-and-greed-index-historical-data-and-chart/",
+                  r"current value of the Fear & Greed Index as of [\w ,]+ is (\d{1,3}) \(",
+                  r"Data updated: (\w{3} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M) ET", "%b %d, %Y, %I:%M %p", "America/New_York"),
+    "worldmonitor": ("https://www.worldmonitor.app/tools/fear-and-greed-index/", r"CNN's Fear & Greed Index reads (\d{1,3})\b",
+                     r"As of (\w{3} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M) UTC", "%b %d, %Y, %I:%M %p", "UTC")}
+FNG_MAX_GAP = 5  # points; a wider disagreement between sources is reported as unavailable
 US_SESSIONS = ROOT / "history" / "US-QQQ" / "sessions.csv"
 CALLS = ROOT / "state" / "scenario-calls"
 SCORES = ROOT / "state" / "scenario-scores"
@@ -101,6 +116,58 @@ def fetch_cnn():
                 previous_close=_r(fg.get("previous_close")), previous_1_week=_r(fg.get("previous_1_week")),
                 previous_1_month=_r(fg.get("previous_1_month")),
                 url="https://edition.cnn.com/markets/fear-and-greed")
+
+
+def page_text(raw):
+    raw = re.sub(r"(?is)<(script|style)\b.*?</\1>|<!--.*?-->", " ", raw)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+
+
+def parse_fng_page(raw, page):
+    _, score_re, time_re, fmt, zone = page
+    text = page_text(raw)
+    score, stamp = re.search(score_re, text), re.search(time_re, text)
+    if not score or not stamp:
+        raise RuntimeError("page layout changed: score or timestamp not found")
+    value = int(score[1])
+    if value > 100:
+        raise RuntimeError(f"score {value} out of range")
+    return value, datetime.strptime(stamp[1], fmt).replace(tzinfo=ZoneInfo(zone)).astimezone(ZoneInfo("America/New_York"))
+
+
+def fng_rating(score):
+    return ("extreme fear" if score < 25 else "fear" if score < 45 else "neutral" if score <= 55
+            else "greed" if score <= 75 else "extreme greed")
+
+
+def fetch_fng_third_party(us_session, now=None):
+    """Median of at least two agreeing third-party copies of CNN's score. Raises when they cannot confirm each other."""
+    if not us_session:
+        raise RuntimeError("no S&P session date to check freshness against")
+    now = now or datetime.now(timezone.utc)
+    # A reading must be from the last hour of the snapshot's US session or later, so a stale page is never used.
+    earliest = datetime.fromisoformat(us_session + "T15:00").replace(tzinfo=ZoneInfo("America/New_York"))
+    good, problems = [], []
+    for name, page in FNG_PAGES.items():
+        try:
+            value, stamp = parse_fng_page(_get(page[0], {"User-Agent": "market-research-script/1.0"}, timeout=15), page)
+            if not earliest <= stamp <= now + timedelta(minutes=10):
+                raise RuntimeError(f"timestamp {stamp.isoformat()} outside the accepted window")
+            good.append(dict(source=name, score=value, as_of=stamp.isoformat(), url=page[0]))
+        except Exception as exc:
+            problems.append(f"{name}: {str(exc)[:120]}")
+    if len(good) < 2:
+        raise RuntimeError(f"third-party: {len(good)} usable source(s), need 2 ({'; '.join(problems)})")
+    scores = [r["score"] for r in good]
+    if max(scores) - min(scores) > FNG_MAX_GAP:
+        raise RuntimeError(f"third-party sources disagree: {', '.join(r['source'] + ' ' + str(r['score']) for r in good)}")
+    score = round(float(statistics.median(scores)), 1)
+    return dict(score=score, rating=fng_rating(score), as_of=max(r["as_of"] for r in good)[:10],
+                source="third_party", note="第三方转载的 CNN 指数，非 CNN 原页；取至少两个来源的中位数",
+                readings=good, problems=problems, spread=max(scores) - min(scores),
+                # criteria() cuts at 15, 25, 45 and 75: flag when the sources fall on different sides of one
+                threshold_sensitive=len({(s <= 15, s < 25, s <= 45, s > 75) for s in scores}) > 1,
+                url=good[0]["url"])
 
 
 def _r(value, digits=1):
@@ -196,7 +263,13 @@ def fetch(args):
         ind["FNG"] = fetch_cnn()
         snap["sources"]["FNG"] = ind["FNG"]["url"]
     except Exception as exc:
-        snap["errors"]["FNG"] = f"CNN Fear & Greed: {str(exc)[:200]}（Data unavailable，可由任务用网页核对后手工补入 manual.FNG 并注明链接）"
+        cnn_error = str(exc)[:200]
+        try:
+            ind["FNG"] = dict(fetch_fng_third_party(ind.get("SPX", {}).get("as_of")), cnn_error=cnn_error)
+            snap["sources"]["FNG"] = "; ".join(r["url"] for r in ind["FNG"]["readings"])
+        except Exception as exc2:
+            snap["errors"]["FNG"] = (f"CNN Fear & Greed: {cnn_error}; {str(exc2)[:400]}"
+                                     "（Data unavailable，可由任务用网页核对后手工补入 manual.FNG 并注明链接）")
     snap["reference"] = dict(note="期货为盘前参考，不参与 scn-v1 场景判断", futures={})
     for key, symbol in FUTURES.items():
         try:

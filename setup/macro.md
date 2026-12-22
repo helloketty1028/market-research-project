@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 标普 500 价格、1D/5D/3M/1Y、距52周高点 | Yahoo `^GSPC` | — | 3M=63、1Y=252 个交易日 |
 | VIX、VIX/VIX3M 期限结构 | Yahoo `^VIX`、`^VIX3M` | FRED `VIXCLS`（滞后1日） | 比值 >1 为倒挂，代表短期恐慌 |
-| CNN 恐慌贪婪指数 | CNN dataviz JSON | 任务用网页核对后写入 `manual.FNG`（带链接） | 常拦截脚本 |
+| CNN 恐慌贪婪指数 | CNN dataviz JSON | 第三方转载页（fgscore、finhacker、worldmonitor），脚本自动取；仍取不到时才用网页核对写入 `manual.FNG`（带链接） | CNN 常拦截脚本；第三方值标 `source=third_party` |
 | HYG、JNK | Yahoo | — | 1D/5D/20D、距60日高点 |
 | 高收益利差 BAMLH0A0HYM2 | FRED CSV | — | 通常滞后 1 个交易日，报告注明日期 |
 | 美债 10 年收益率 | Yahoo `^TNX`（当日） | FRED `DGS10`（滞后） | 变动用 bp |
@@ -20,6 +20,8 @@
 
 **取数补充（2026-12-22，不改 scn-v1 / rng-v1 的规则和阈值）**
 - FRED 用普通脚本标识访问（浏览器式 User-Agent 会一直不响应），失败重试一次。
+- 恐慌贪婪指数（用户 2026-12-22 同意使用第三方）：至少 2 个来源可读、时间不早于快照美股交易日 15:00 ET、相差不超过 5 点，取中位数；否则写 Data unavailable。报告必须注明“第三方”、各来源读数和时间；`threshold_sensitive=true` 时说明来源分处判断阈值两侧。
+- 口径变化：2026-12-21、12-22 两个美股场次封存时缺恐慌贪婪和 FRED 利差，之后的快照已补上。这两次的“场景延续”若为否，报告须说明可能只是数据补齐所致；封存和打分文件不改。
 - 快照的 `reference.futures`（ES、NQ）只作盘前参考，不参与场景判断。
 - Yahoo 正式日线为空的中间日期，用 5 分钟线合成开高低收，存 `state/intraday/<id>/<日期>.json`（供应商只保留约 60 天）。合成值是近似值，可能缺开盘/收盘竞价：只用于区间计算和窗口内高低点，记录里标 `composite_5m_sessions`；不作起点价或到期收盘价，不写入 history/ 和行情归档，不用于 oc-sign-v1。
 - 日历库未覆盖的年份用 `config/calendar-supplement.json`（目前 SG、CN 的 2027 年，状态 provisional）。上交所、新交所公布正式安排后核对，再运行 `python scripts/history.py calendar --id <id>`。
