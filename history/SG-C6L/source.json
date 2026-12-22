@@ -17,12 +17,17 @@
       "2019-02-05",
       "2019-12-25"
     ],
-    "excluded_sessions": [
-      "2026-11-23"
-    ],
+    "excluded_sessions": [],
     "dropped_before": null,
     "max_gap_run": 2
   },
   "gap_policy": "Calendar sessions with no vendor bar, in runs of at most 2, are excluded from sessions.csv (the close-to-close move across them is kept); longer runs cut the history. No bar is filled in or estimated.",
-  "note": "history/ is research input; quotes in state/ stay the archive of record."
+  "note": "history/ is research input; quotes in state/ stay the archive of record.",
+  "corrections": [
+    {
+      "date": "2026-11-23",
+      "corrected_at": "2026-12-22T09:32:27+08:00",
+      "reason": "Vendor bar was missing at the 2026-11-28 backfill and is now available; inserted with user approval. Records sealed or scored before this correction were not changed."
+    }
+  ]
 }
