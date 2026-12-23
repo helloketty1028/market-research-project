@@ -1,0 +1,18 @@
+{
+  "model_probability": null,
+  "baseline": 0.6684062625451626,
+  "test_windows": 111,
+  "brier": 0.2448354045888929,
+  "baseline_brier": 0.2328496200956263,
+  "date": "2026-12-22",
+  "issued_at": "2026-12-23T08:05:19.621546+08:00",
+  "symbol": "QQQ",
+  "id": "US-QQQ",
+  "currency": "USD",
+  "horizon": 20,
+  "model": "lr20-v1",
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, QQQ, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "calendar_source": "exchange_calendars 4.13.3 XNYS",
+  "history_sha256": "84bb0835025f6f34c2bbce5b70df28df2b6694362a7a586ffed0da20c3babeb2"
+}
