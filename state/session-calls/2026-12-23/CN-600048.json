@@ -1,0 +1,30 @@
+{
+  "model_output": {
+    "id": "CN-600048",
+    "session": "2026-12-23",
+    "previous_session": "2026-12-22",
+    "version": "oc-sign-v1",
+    "p_up": 0.4444444444444444,
+    "base": 0.5247524752475248,
+    "history_days": 100,
+    "matches": 52
+  },
+  "issued_at": "2026-12-23T08:03:39+08:00",
+  "cutoff": "2026-12-23T08:03:39+08:00",
+  "market_open": "2026-12-23T09:30:00+08:00 (SSE)",
+  "data": {
+    "source": "Yahoo Finance daily OHLC, fetched pre-open",
+    "url": "https://finance.yahoo.com/quote/600048.SS/history/",
+    "range": [
+      "2026-07-28",
+      "2026-12-22"
+    ],
+    "n": 100,
+    "calendar_continuous": true,
+    "calendar": "history/CN-600048/sessions.csv"
+  },
+  "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-22 open->close 5.38->5.5 (up). No news adjustment.",
+  "risks": "Holiday-shortened, thin week; US GDP/PCE due 2026-12-23 08:30 ET (after Asian closes).",
+  "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+  "seal_commit": null
+}
