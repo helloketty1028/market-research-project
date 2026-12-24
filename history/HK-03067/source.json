@@ -14,7 +14,9 @@
   "gaps": {
     "extra_vendor_rows": [],
     "excluded_sessions": [
-      "2025-10-24"
+      "2025-10-24",
+      "2026-12-18",
+      "2026-12-21"
     ],
     "dropped_before": null,
     "max_gap_run": 2

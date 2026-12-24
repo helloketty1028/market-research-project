@@ -1,0 +1,253 @@
+{
+  "id": "HK-02823",
+  "symbol": "02823",
+  "currency": "HKD",
+  "model": "sig-v1",
+  "sessions": 654,
+  "first_date": "2024-04-24",
+  "last_date": "2026-12-22",
+  "cost_per_side": 0.002,
+  "history_sha256": "77a25d6f7bd5511ae2c93577c613d880a93ff381ffa95037ec87b151dc83b306",
+  "basis": "signals: split-adjusted risk_bars; returns: total_return.csv",
+  "status": "ok",
+  "eval_start": "2025-02-18",
+  "current": {
+    "date": "2026-12-22",
+    "close": 14.16,
+    "sma5": 14.138000000000101,
+    "sma20": 14.322000000000026,
+    "sma50": 14.707800000000026,
+    "sma200": 16.310350000000014,
+    "rsi14": 39.384182915039325,
+    "atr14": 0.19864844573751045,
+    "ma5_20": {
+      "state": false,
+      "last_change": "2026-12-09",
+      "sessions_since": 7
+    },
+    "ma50_200": {
+      "state": false,
+      "last_change": "2026-10-02",
+      "sessions_since": 54
+    },
+    "above200": {
+      "state": false,
+      "last_change": "2026-09-10",
+      "sessions_since": 69
+    },
+    "vs_sma200": -0.13183959878236895,
+    "rsi_state": "中性",
+    "atr_stop": 13.76270310852498,
+    "atr_stop_pct": -0.028057690075919555
+  },
+  "strategies": {
+    "buy_hold": {
+      "cagr": 0.032840580009538156,
+      "sharpe": 0.25944130574496255,
+      "mdd": -0.21603563474387577,
+      "years": 1.8015873015873016,
+      "sharpe_halves": [
+        1.1098256495197576,
+        -0.7945709827766452
+      ]
+    },
+    "ma5_20": {
+      "cagr": -0.01824779236890628,
+      "sharpe": -0.0477946619043036,
+      "mdd": -0.17215390270474518,
+      "trades": 16,
+      "win_rate": 0.375,
+      "payoff": 1.4779376414412078,
+      "avg_trade": -0.0016144398642805313,
+      "exposure": 0.566079295154185,
+      "open_position": false,
+      "sharpe_halves": [
+        0.793052518909914,
+        -1.4743523882624823
+      ],
+      "verdict": "样本不足"
+    },
+    "ma5_20+atr": {
+      "cagr": -0.07240276950794333,
+      "sharpe": -0.5052919013183618,
+      "mdd": -0.2525138874479905,
+      "trades": 16,
+      "win_rate": 0.3125,
+      "payoff": 1.2940271182449208,
+      "avg_trade": -0.007845578667082923,
+      "exposure": 0.5484581497797357,
+      "open_position": false,
+      "sharpe_halves": [
+        0.25877582941677146,
+        -1.6406327926900894
+      ],
+      "verdict": "样本不足"
+    },
+    "ma50_200": {
+      "cagr": 0.09615631176640282,
+      "sharpe": 0.5600871780860426,
+      "mdd": -0.14366201242092824,
+      "trades": 1,
+      "win_rate": 1.0,
+      "payoff": null,
+      "avg_trade": 0.17986894327173286,
+      "exposure": 0.8612334801762115,
+      "open_position": false,
+      "sharpe_halves": [
+        1.0955163536657204,
+        -0.1704768611008193
+      ],
+      "verdict": "样本不足"
+    },
+    "ma50_200+atr": {
+      "cagr": -0.045904671928360674,
+      "sharpe": -0.6380495684263883,
+      "mdd": -0.11304511246370141,
+      "trades": 1,
+      "win_rate": 0.0,
+      "payoff": null,
+      "avg_trade": -0.08117502674487331,
+      "exposure": 0.07048458149779736,
+      "open_position": false,
+      "sharpe_halves": [
+        -0.9020723999825556,
+        null
+      ],
+      "verdict": "样本不足"
+    },
+    "above200": {
+      "cagr": 0.04234968332499012,
+      "sharpe": 0.3116997597435178,
+      "mdd": -0.14366201242092824,
+      "trades": 6,
+      "win_rate": 0.3333333333333333,
+      "payoff": 3.374175502516162,
+      "avg_trade": 0.01706378809553048,
+      "exposure": 0.8149779735682819,
+      "open_position": false,
+      "sharpe_halves": [
+        0.7080829925434923,
+        -0.2469064592379768
+      ],
+      "verdict": "样本不足"
+    },
+    "above200+atr": {
+      "cagr": 0.05922811897299107,
+      "sharpe": 0.4032404326818228,
+      "mdd": -0.12133345335204582,
+      "trades": 6,
+      "win_rate": 0.3333333333333333,
+      "payoff": 4.0943058353767485,
+      "avg_trade": 0.021431903128334834,
+      "exposure": 0.8127753303964758,
+      "open_position": false,
+      "sharpe_halves": [
+        0.8931087464854912,
+        -0.2469064592379768
+      ],
+      "verdict": "样本不足"
+    },
+    "rsi_rebound": {
+      "cagr": 0.035043635510720206,
+      "sharpe": 0.5551534620416402,
+      "mdd": -0.0720161089183945,
+      "trades": 2,
+      "win_rate": 0.5,
+      "payoff": 2.151090260206632,
+      "avg_trade": 0.0366945934456982,
+      "exposure": 0.12555066079295155,
+      "open_position": true,
+      "sharpe_halves": [
+        2.586097818295891,
+        -0.9564068722953263
+      ],
+      "verdict": "样本不足"
+    },
+    "rsi_rebound+atr": {
+      "cagr": 0.0554071563212204,
+      "sharpe": 0.8877580821511774,
+      "mdd": -0.04409769335142488,
+      "trades": 2,
+      "win_rate": 0.5,
+      "payoff": 3.7592457157037726,
+      "avg_trade": 0.050331630358406376,
+      "exposure": 0.1145374449339207,
+      "open_position": true,
+      "sharpe_halves": [
+        2.586097818295891,
+        -0.4696932235073189
+      ],
+      "verdict": "样本不足"
+    }
+  },
+  "events": {
+    "base_rate": 0.5253456221198156,
+    "base_n": 434,
+    "base_mean": 0.004026955873297674,
+    "golden_5_20": {
+      "events": 10,
+      "up_rate": 0.6,
+      "mean_return": 0.016098897964577353,
+      "z": 0.47276354063647463,
+      "verdict": "样本不足"
+    },
+    "death_5_20": {
+      "events": 10,
+      "up_rate": 0.8,
+      "mean_return": 0.017788500914353068,
+      "z": 1.7393029025885116,
+      "verdict": "样本不足"
+    },
+    "golden_50_200": {
+      "events": 0,
+      "up_rate": null,
+      "mean_return": null,
+      "z": null,
+      "verdict": "样本不足"
+    },
+    "death_50_200": {
+      "events": 1,
+      "up_rate": 0.0,
+      "mean_return": -0.05492424242424232,
+      "z": -1.0520437806977685,
+      "verdict": "样本不足"
+    },
+    "above_200": {
+      "events": 20,
+      "up_rate": 0.6,
+      "mean_return": 0.008807454923157348,
+      "z": 0.6685886109636263,
+      "verdict": "与基准无显著差异"
+    },
+    "below_200": {
+      "events": 7,
+      "up_rate": 0.7142857142857143,
+      "mean_return": 0.01778893406883299,
+      "z": 1.0010639885545376,
+      "verdict": "样本不足"
+    },
+    "rsi_overbought": {
+      "events": 3,
+      "up_rate": 0.3333333333333333,
+      "mean_return": 0.001031647655604373,
+      "z": -0.6660063157731668,
+      "verdict": "样本不足"
+    },
+    "rsi_oversold": {
+      "events": 3,
+      "up_rate": 0.3333333333333333,
+      "mean_return": 0.030104779469850795,
+      "z": -0.6660063157731668,
+      "verdict": "样本不足"
+    },
+    "rsi_rebound": {
+      "events": 2,
+      "up_rate": 0.5,
+      "mean_return": 0.02568323983264681,
+      "z": -0.07178052812106807,
+      "verdict": "样本不足"
+    }
+  },
+  "quote_archived": true,
+  "issued_at": "2026-12-24T08:07:43.191738+08:00"
+}
