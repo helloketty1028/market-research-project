@@ -1,0 +1,30 @@
+{
+  "model_output": {
+    "id": "SG-ESG",
+    "session": "2026-12-24",
+    "previous_session": "2026-12-23",
+    "version": "oc-sign-v1",
+    "p_up": 0.28,
+    "base": 0.25742574257425743,
+    "history_days": 100,
+    "matches": 73
+  },
+  "issued_at": "2026-12-24T08:06:11+08:00",
+  "cutoff": "2026-12-24T08:06:11+08:00",
+  "market_open": "2026-12-24T09:00:00+08:00 (SGX, half day)",
+  "data": {
+    "source": "Yahoo Finance daily OHLC, fetched pre-open; 2026-12-21 bar from state/session-scores/2026-12-21/SG-ESG.json (official daily bar archived at evening close; Yahoo daily close now null); 2026-12-23 bar from state/session-scores/2026-12-23/SG-ESG.json (official daily bar archived at evening close; Yahoo daily close now null)",
+    "url": "https://finance.yahoo.com/quote/ESG.SI/history/",
+    "range": [
+      "2026-08-04",
+      "2026-12-23"
+    ],
+    "n": 100,
+    "calendar_continuous": true,
+    "calendar": "history/SG-ESG/sessions.csv"
+  },
+  "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-23 open->close 1.238->1.238 (not up). No news adjustment.",
+  "risks": "Christmas Eve: thin trading; shortened sessions in Hong Kong and Singapore.",
+  "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+  "seal_commit": null
+}

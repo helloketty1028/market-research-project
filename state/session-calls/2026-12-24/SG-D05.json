@@ -1,0 +1,30 @@
+{
+  "model_output": {
+    "id": "SG-D05",
+    "session": "2026-12-24",
+    "previous_session": "2026-12-23",
+    "version": "oc-sign-v1",
+    "p_up": 0.543859649122807,
+    "base": 0.5544554455445545,
+    "history_days": 100,
+    "matches": 55
+  },
+  "issued_at": "2026-12-24T08:06:11+08:00",
+  "cutoff": "2026-12-24T08:06:11+08:00",
+  "market_open": "2026-12-24T09:00:00+08:00 (SGX, half day)",
+  "data": {
+    "source": "Yahoo Finance daily OHLC, fetched pre-open",
+    "url": "https://finance.yahoo.com/quote/D05.SI/history/",
+    "range": [
+      "2026-08-04",
+      "2026-12-23"
+    ],
+    "n": 100,
+    "calendar_continuous": true,
+    "calendar": "history/SG-D05/sessions.csv"
+  },
+  "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-23 open->close 60.62->60.84 (up). No news adjustment.",
+  "risks": "Christmas Eve: thin trading; shortened sessions in Hong Kong and Singapore.",
+  "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+  "seal_commit": null
+}

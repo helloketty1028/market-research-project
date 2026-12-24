@@ -1,0 +1,4 @@
+{
+ "HK-02823": "not sealed: missing validated daily bars ['2026-12-18', '2026-12-21', '2026-12-23']; Yahoo daily close null (checked 2026-12-24T08:06:11+08:00), Stooq timed out; 5m composites are not allowed for oc-sign-v1",
+ "HK-03067": "not sealed: missing validated daily bars ['2026-12-18', '2026-12-21', '2026-12-23']; Yahoo daily close null (checked 2026-12-24T08:06:11+08:00), Stooq timed out; 5m composites are not allowed for oc-sign-v1"
+}
