@@ -1,0 +1,588 @@
+{
+  "version": "scn-v1",
+  "scenario": 1,
+  "name_en": "Normal Pullback",
+  "name_zh": "正常回调，可以正常定投",
+  "match": "best_fit",
+  "action": "继续常规定投，不追加杠杆。",
+  "data_as_of": "2026-12-23",
+  "all": [
+    {
+      "scenario": 4,
+      "met": 0,
+      "known": 6,
+      "total": 6,
+      "triggered": false,
+      "criteria": [
+        {
+          "name": "VIX 高位不回落（VIX≥25 且 ≥近5日最高的95%）",
+          "met": false
+        },
+        {
+          "name": "高收益利差快速走阔（5日≥50bp 或 20日≥100bp）",
+          "met": false
+        },
+        {
+          "name": "HYG/JNK 大跌（任一 20 日 ≤−4%）",
+          "met": false
+        },
+        {
+          "name": "银行股暴跌（KRE 20 日 ≤−15%）",
+          "met": false
+        },
+        {
+          "name": "美元飙升（DXY 20 日 ≥+3%）",
+          "met": false
+        },
+        {
+          "name": "美债流动性异常（10Y 5 日变动 ≥40bp）",
+          "met": false
+        }
+      ]
+    },
+    {
+      "scenario": 3,
+      "met": 2,
+      "known": 5,
+      "total": 5,
+      "triggered": false,
+      "criteria": [
+        {
+          "name": "VIX >35",
+          "met": false
+        },
+        {
+          "name": "恐慌贪婪指数 0–15",
+          "met": false
+        },
+        {
+          "name": "情绪极度悲观（VIX/VIX3M >1 期限倒挂）",
+          "met": false
+        },
+        {
+          "name": "信用市场未冻结（HYG/JNK 20 日 >−4% 且利差未快速走阔）",
+          "met": true
+        },
+        {
+          "name": "银行体系正常（KRE 20 日 >−15%）",
+          "met": true
+        }
+      ]
+    },
+    {
+      "scenario": 2,
+      "met": 2,
+      "known": 5,
+      "total": 5,
+      "triggered": false,
+      "criteria": [
+        {
+          "name": "VIX >25 且接近 30（25–35）",
+          "met": false
+        },
+        {
+          "name": "恐慌贪婪指数 <25",
+          "met": false
+        },
+        {
+          "name": "标普 500 回调 7%–10%（允许 6%–15%）",
+          "met": false
+        },
+        {
+          "name": "HYG/JNK 没有大跌（20 日 >−4%）",
+          "met": true
+        },
+        {
+          "name": "美元未失控（DXY 20 日 <+3%）",
+          "met": true
+        }
+      ]
+    },
+    {
+      "scenario": 5,
+      "met": 1,
+      "known": 5,
+      "total": 5,
+      "triggered": false,
+      "criteria": [
+        {
+          "name": "VIX 持续 <15（近 10 日最高 <16 且当前 <15）",
+          "met": false
+        },
+        {
+          "name": "恐慌贪婪指数 >75",
+          "met": false
+        },
+        {
+          "name": "指数接近新高（距 52 周高点 ≤2%）",
+          "met": false
+        },
+        {
+          "name": "广度走弱（RSP 相对 SPY 20 日 ≤−1% 或 ≤6 个板块在 50 日线上）",
+          "met": true
+        },
+        {
+          "name": "估值偏高（脚本无数据，由任务写入 manual.valuation_stretched 并附来源）",
+          "met": false
+        }
+      ]
+    },
+    {
+      "scenario": 1,
+      "met": 2,
+      "known": 4,
+      "total": 4,
+      "triggered": false,
+      "criteria": [
+        {
+          "name": "VIX 18–25",
+          "met": false
+        },
+        {
+          "name": "恐慌贪婪指数 25–45",
+          "met": false
+        },
+        {
+          "name": "标普 500 回调 3%–5%（允许 2%–7%）",
+          "met": true
+        },
+        {
+          "name": "信用市场稳定（利差 20 日 <50bp 且 HYG/JNK 20 日 >−2%）",
+          "met": true
+        }
+      ]
+    }
+  ],
+  "missing_criteria": [],
+  "systemic_risk_flags": [],
+  "session": "2026-12-24",
+  "origin_session": "2026-12-23",
+  "issued_at": "2026-12-24T18:07:52+08:00",
+  "market_open": "2026-12-24 09:30 America/New_York",
+  "spx_origin_close": 7378.4399,
+  "vix_origin": 15.68,
+  "snapshot": {
+    "version": "scn-v1",
+    "fetched_at": "2026-12-24T18:06:26+08:00",
+    "indicators": {
+      "SPX": {
+        "as_of": "2026-12-23",
+        "close": 7378.4399,
+        "chg_1d": 0.82,
+        "chg_5d": 5.8,
+        "chg_20d": 2.46,
+        "chg_3m": -4.23,
+        "chg_1y": 7.27,
+        "dd_52w": -5.94,
+        "dd_60d": -5.94,
+        "sma50": 7411.4514,
+        "sma200": 7388.0554,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 7378.4399,
+        "max_close_10d": 7378.4399,
+        "min_close_10d": 6893.46
+      },
+      "VIX": {
+        "as_of": "2026-12-23",
+        "close": 15.68,
+        "chg_1d": -9.63,
+        "chg_5d": -34.03,
+        "chg_20d": -44.57,
+        "chg_3m": 5.45,
+        "chg_1y": 15.29,
+        "dd_52w": -60.83,
+        "dd_60d": -60.83,
+        "sma50": 21.3966,
+        "sma200": 18.6934,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 20.38,
+        "max_close_10d": 26.23,
+        "min_close_10d": 15.68,
+        "term_ratio": 0.818
+      },
+      "VIX3M": {
+        "as_of": "2026-12-23",
+        "close": 19.16,
+        "chg_1d": -4.82,
+        "chg_5d": -21.83,
+        "chg_20d": -24.77,
+        "chg_3m": 3.96,
+        "chg_1y": 7.7,
+        "dd_52w": -42.48,
+        "dd_60d": -42.48,
+        "sma50": 22.0256,
+        "sma200": 20.8176,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 22.01,
+        "max_close_10d": 25.83,
+        "min_close_10d": 19.16
+      },
+      "HYG": {
+        "as_of": "2026-12-23",
+        "close": 76.2,
+        "chg_1d": 0.11,
+        "chg_5d": 0.16,
+        "chg_20d": -0.3,
+        "chg_3m": -2.17,
+        "chg_1y": -5.26,
+        "dd_52w": -6.2,
+        "dd_60d": -2.01,
+        "sma50": 76.7096,
+        "sma200": 78.7482,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 76.26,
+        "max_close_10d": 76.26,
+        "min_close_10d": 75.95
+      },
+      "JNK": {
+        "as_of": "2026-12-23",
+        "close": 91.25,
+        "chg_1d": 0.15,
+        "chg_5d": 0.25,
+        "chg_20d": -0.48,
+        "chg_3m": -2.59,
+        "chg_1y": -5.84,
+        "dd_52w": -6.92,
+        "dd_60d": -2.33,
+        "sma50": 92.0248,
+        "sma200": 94.7105,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 91.77,
+        "max_close_10d": 91.77,
+        "min_close_10d": 90.92
+      },
+      "IWM": {
+        "as_of": "2026-12-23",
+        "close": 266.77,
+        "chg_1d": 0.45,
+        "chg_5d": 3.18,
+        "chg_20d": -0.14,
+        "chg_3m": -5.29,
+        "chg_1y": 5.2,
+        "dd_52w": -12.59,
+        "dd_60d": -6.78,
+        "sma50": 272.4188,
+        "sma200": 280.3039,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 267.59,
+        "max_close_10d": 267.59,
+        "min_close_10d": 256.57
+      },
+      "SPY": {
+        "as_of": "2026-12-23",
+        "close": 734.44,
+        "chg_1d": 0.79,
+        "chg_5d": 5.5,
+        "chg_20d": 2.18,
+        "chg_3m": -4.27,
+        "chg_1y": 7.24,
+        "dd_52w": -6.04,
+        "dd_60d": -6.04,
+        "sma50": 739.1972,
+        "sma200": 736.7185,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 734.44,
+        "max_close_10d": 734.44,
+        "min_close_10d": 688.57
+      },
+      "RSP": {
+        "as_of": "2026-12-23",
+        "close": 216.06,
+        "chg_1d": 0.72,
+        "chg_5d": 3.4,
+        "chg_20d": 0.98,
+        "chg_3m": 2.76,
+        "chg_1y": 11.64,
+        "dd_52w": -3.63,
+        "dd_60d": -3.63,
+        "sma50": 216.3518,
+        "sma200": 210.6461,
+        "above_sma50": false,
+        "above_sma200": true,
+        "max_close_5d": 216.06,
+        "max_close_10d": 216.06,
+        "min_close_10d": 207.44
+      },
+      "DXY": {
+        "as_of": "2026-12-23",
+        "close": 106.37,
+        "chg_1d": 0.25,
+        "chg_5d": -0.23,
+        "chg_20d": 2.47,
+        "chg_3m": 5.02,
+        "chg_1y": 8.22,
+        "dd_52w": -0.26,
+        "dd_60d": -0.26,
+        "sma50": 103.616,
+        "sma200": 100.8109,
+        "above_sma50": true,
+        "above_sma200": true,
+        "max_close_5d": 106.37,
+        "max_close_10d": 106.62,
+        "min_close_10d": 105.51
+      },
+      "TNX": {
+        "as_of": "2026-12-23",
+        "close": 5.028,
+        "chg_1d": 0.34,
+        "chg_5d": 2.72,
+        "chg_20d": 2.53,
+        "chg_3m": -2.6,
+        "chg_1y": 20.6,
+        "dd_52w": -6.26,
+        "dd_60d": -6.26,
+        "sma50": 4.9911,
+        "sma200": 4.6985,
+        "above_sma50": true,
+        "above_sma200": true,
+        "max_close_5d": 5.028,
+        "max_close_10d": 5.028,
+        "min_close_10d": 4.839,
+        "chg_5d_bp": 13.3,
+        "chg_20d_bp": 12.4
+      },
+      "KRE": {
+        "as_of": "2026-12-23",
+        "close": 61.01,
+        "chg_1d": 0.66,
+        "chg_5d": 0.78,
+        "chg_20d": -12.54,
+        "chg_3m": -14.0,
+        "chg_1y": -9.14,
+        "dd_52w": -22.13,
+        "dd_60d": -19.51,
+        "sma50": 68.7378,
+        "sma200": 70.7148,
+        "above_sma50": false,
+        "above_sma200": false,
+        "max_close_5d": 61.33,
+        "max_close_10d": 63.75,
+        "min_close_10d": 60.24
+      },
+      "RSP_vs_SPY": {
+        "rel_20d": -1.17,
+        "rel_60d": 7.31,
+        "as_of": "2026-12-23"
+      },
+      "IWM_vs_SPY": {
+        "rel_20d": -2.27,
+        "as_of": "2026-12-23"
+      },
+      "sectors": {
+        "XLK": {
+          "name": "科技",
+          "as_of": "2026-12-23",
+          "chg_1d": 1.26,
+          "chg_5d": 6.56,
+          "chg_20d": 6.19,
+          "above_sma50": false
+        },
+        "XLF": {
+          "name": "金融",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.49,
+          "chg_5d": 4.42,
+          "chg_20d": -1.05,
+          "above_sma50": false
+        },
+        "XLV": {
+          "name": "医疗",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.68,
+          "chg_5d": 1.94,
+          "chg_20d": -2.69,
+          "above_sma50": false
+        },
+        "XLY": {
+          "name": "可选消费",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.26,
+          "chg_5d": 4.46,
+          "chg_20d": 0.57,
+          "above_sma50": true
+        },
+        "XLC": {
+          "name": "通信",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.34,
+          "chg_5d": 7.19,
+          "chg_20d": 11.65,
+          "above_sma50": true
+        },
+        "XLI": {
+          "name": "工业",
+          "as_of": "2026-12-23",
+          "chg_1d": 1.28,
+          "chg_5d": 5.28,
+          "chg_20d": 4.31,
+          "above_sma50": true
+        },
+        "XLP": {
+          "name": "必需消费",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.47,
+          "chg_5d": 0.74,
+          "chg_20d": -3.82,
+          "above_sma50": false
+        },
+        "XLE": {
+          "name": "能源",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.15,
+          "chg_5d": 7.61,
+          "chg_20d": 1.8,
+          "above_sma50": false
+        },
+        "XLU": {
+          "name": "公用事业",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.6,
+          "chg_5d": 3.31,
+          "chg_20d": -0.12,
+          "above_sma50": true
+        },
+        "XLB": {
+          "name": "材料",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.86,
+          "chg_5d": 2.86,
+          "chg_20d": -1.71,
+          "above_sma50": false
+        },
+        "XLRE": {
+          "name": "地产",
+          "as_of": "2026-12-23",
+          "chg_1d": 0.9,
+          "chg_5d": 2.01,
+          "chg_20d": 2.72,
+          "above_sma50": true
+        }
+      },
+      "breadth": {
+        "sectors_above_sma50": 5,
+        "sectors_known": 11,
+        "note": "11 只 SPDR 板块 ETF 中收盘高于自身 50 日均线的数量（广度代理，不是个股广度）"
+      },
+      "HY_OAS": {
+        "as_of": "2026-12-22",
+        "value": 3.58,
+        "chg_5d_bp": -33.0,
+        "chg_20d_bp": -14.0
+      },
+      "DGS10": {
+        "as_of": "2026-12-22",
+        "value": 5.02,
+        "chg_5d_bp": 18.0,
+        "chg_20d_bp": 10.0
+      },
+      "VIXCLS": {
+        "as_of": "2026-12-22",
+        "value": 17.35
+      },
+      "FNG": {
+        "score": 49.0,
+        "rating": "neutral",
+        "as_of": "2026-12-24",
+        "source": "third_party",
+        "note": "第三方转载的 CNN 指数，非 CNN 原页；取至少两个来源的中位数",
+        "readings": [
+          {
+            "source": "fgscore",
+            "score": 49,
+            "as_of": "2026-12-24T03:53:00-05:00",
+            "url": "https://fgscore.com/en/markets/sp500"
+          },
+          {
+            "source": "finhacker",
+            "score": 49,
+            "as_of": "2026-12-24T04:40:00-05:00",
+            "url": "https://www.finhacker.cz/en/fear-and-greed-index-historical-data-and-chart/"
+          },
+          {
+            "source": "worldmonitor",
+            "score": 49,
+            "as_of": "2026-12-24T01:02:00-05:00",
+            "url": "https://www.worldmonitor.app/tools/fear-and-greed-index/"
+          }
+        ],
+        "problems": [],
+        "spread": 0,
+        "threshold_sensitive": false,
+        "url": "https://fgscore.com/en/markets/sp500",
+        "cnn_error": "HTTP Error 418: Unknown Error"
+      }
+    },
+    "errors": {},
+    "sources": {
+      "SPX": "https://finance.yahoo.com/quote/^GSPC/history/",
+      "VIX": "https://finance.yahoo.com/quote/^VIX/history/",
+      "VIX3M": "https://finance.yahoo.com/quote/^VIX3M/history/",
+      "HYG": "https://finance.yahoo.com/quote/HYG/history/",
+      "JNK": "https://finance.yahoo.com/quote/JNK/history/",
+      "IWM": "https://finance.yahoo.com/quote/IWM/history/",
+      "SPY": "https://finance.yahoo.com/quote/SPY/history/",
+      "RSP": "https://finance.yahoo.com/quote/RSP/history/",
+      "DXY": "https://finance.yahoo.com/quote/DX-Y.NYB/history/",
+      "TNX": "https://finance.yahoo.com/quote/^TNX/history/",
+      "KRE": "https://finance.yahoo.com/quote/KRE/history/",
+      "XLK": "https://finance.yahoo.com/quote/XLK/history/",
+      "XLF": "https://finance.yahoo.com/quote/XLF/history/",
+      "XLV": "https://finance.yahoo.com/quote/XLV/history/",
+      "XLY": "https://finance.yahoo.com/quote/XLY/history/",
+      "XLC": "https://finance.yahoo.com/quote/XLC/history/",
+      "XLI": "https://finance.yahoo.com/quote/XLI/history/",
+      "XLP": "https://finance.yahoo.com/quote/XLP/history/",
+      "XLE": "https://finance.yahoo.com/quote/XLE/history/",
+      "XLU": "https://finance.yahoo.com/quote/XLU/history/",
+      "XLB": "https://finance.yahoo.com/quote/XLB/history/",
+      "XLRE": "https://finance.yahoo.com/quote/XLRE/history/",
+      "HY_OAS": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+      "DGS10": "https://fred.stlouisfed.org/series/DGS10",
+      "VIXCLS": "https://fred.stlouisfed.org/series/VIXCLS",
+      "FNG": "https://fgscore.com/en/markets/sp500; https://www.finhacker.cz/en/fear-and-greed-index-historical-data-and-chart/; https://www.worldmonitor.app/tools/fear-and-greed-index/"
+    },
+    "reference": {
+      "note": "期货为盘前参考，不参与 scn-v1 场景判断",
+      "futures": {
+        "ES": {
+          "price": 7457.25,
+          "as_of": "2026-12-24T09:56:44+00:00",
+          "previous_close": 7441.5,
+          "chg_pct": 0.21,
+          "url": "https://finance.yahoo.com/quote/ES%3DF/"
+        },
+        "NQ": {
+          "price": 28214.5,
+          "as_of": "2026-12-24T09:56:45+00:00",
+          "previous_close": 28142.5,
+          "chg_pct": 0.26,
+          "url": "https://finance.yahoo.com/quote/NQ%3DF/"
+        }
+      }
+    },
+    "us_session": "2026-12-23",
+    "lagging": {
+      "HY_OAS": "2026-12-22",
+      "DGS10": "2026-12-22",
+      "VIXCLS": "2026-12-22"
+    },
+    "manual": {
+      "valuation_stretched": false,
+      "valuation_source": {
+        "forward_12m_pe": 16.9,
+        "avg_5y": 19.7,
+        "avg_10y": 19.1,
+        "as_of": "2026-12-18",
+        "publisher": "FactSet Earnings Insight",
+        "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf"
+      }
+    }
+  }
+}
