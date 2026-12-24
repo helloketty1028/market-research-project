@@ -1,0 +1,30 @@
+{
+ "revision": 1,
+ "revises": "state/session-scores/2026-12-23/SG-ESG.json",
+ "reason": "Yahoo daily close for 2026-12-23 changed from 1.238 (read 2026-12-23 18:08 SGT) to 1.240 (read 2026-12-24 SGT); initial score kept",
+ "score": {
+  "id": "SG-ESG",
+  "session": "2026-12-23",
+  "version": "oc-sign-v1",
+  "actual_up": 1,
+  "open_to_close": 0.001615508885298933,
+  "high_from_open": 0.0040387722132473325,
+  "low_from_open": -0.003231017770597755,
+  "intraday_range": 0.007269789983845008,
+  "hit": 0,
+  "brier": 0.5129656683710738,
+  "base_brier": 0.5368101166552298
+ },
+ "actual": {
+  "id": "SG-ESG",
+  "date": "2026-12-23",
+  "open": 1.238,
+  "high": 1.243,
+  "low": 1.234,
+  "close": 1.24
+ },
+ "forecast_file": "state/session-calls/2026-12-23/SG-ESG.json",
+ "forecast_commit": "76fd14c",
+ "scored_at": "2026-12-24T18:08:40+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar, https://finance.yahoo.com/quote/ESG.SI/history/"
+}

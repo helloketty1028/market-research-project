@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "SG-D05",
+  "session": "2026-12-24",
+  "version": "oc-sign-v1",
+  "actual_up": 0,
+  "open_to_close": -0.0011437908496731986,
+  "high_from_open": 0.004084967320261423,
+  "low_from_open": -0.005718954248365993,
+  "intraday_range": 0.009803921568627473,
+  "hit": 0,
+  "brier": 0.29578331794398277,
+  "base_brier": 0.30742084109401047
+ },
+ "actual": {
+  "id": "SG-D05",
+  "date": "2026-12-24",
+  "open": 61.2,
+  "high": 61.45,
+  "low": 60.85,
+  "close": 61.13
+ },
+ "forecast_file": "state/session-calls/2026-12-24/SG-D05.json",
+ "forecast_commit": "61b9b69",
+ "scored_at": "2026-12-24T18:08:12+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar (exchange-local date), https://finance.yahoo.com/quote/D05.SI/history/"
+}
