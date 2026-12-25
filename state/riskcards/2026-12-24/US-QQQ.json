@@ -1,0 +1,34 @@
+{
+  "version": "risk-v1",
+  "id": "US-QQQ",
+  "origin": "2026-12-24",
+  "close": 680.84,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "red",
+      "reason": "波动率3年分位 89，距252日高点 -10.75%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/QQQ/history/"
+    },
+    "fundamental": {
+      "tier": null,
+      "reason": "未完成核查",
+      "source": null
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "AI芯片出口法案待签署（期限2027-01-01）及中方可能的稀土反制；12-30美联储纪要。纳指100年度调整已于12-21生效",
+      "source": "https://www.yahoo.com/news/politics/articles/trump-sign-chip-export-controls-182450242.html"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "标普全球下调英伟达评级至AA-（搜索摘要，原页未能打开）；12-22芯片股大跌后反弹；恐慌贪婪54中性（第三方）",
+      "source": "https://kalkine.com/news/artificial-intelligence/why-nvidia-nasdaqnvda-powered-the-nasdaq-100-rebound-chips-steadied-a-day-after-the-export-bill-rout"
+    }
+  },
+  "unchecked": [
+    "fundamental"
+  ],
+  "issued_at": "2026-12-25T18:09:58+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

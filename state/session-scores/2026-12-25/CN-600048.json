@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "CN-600048",
+  "session": "2026-12-25",
+  "version": "oc-sign-v1",
+  "actual_up": 0,
+  "open_to_close": -0.007518796992481258,
+  "high_from_open": 0.011278195488721776,
+  "low_from_open": -0.009398496240601628,
+  "intraday_range": 0.020676691729323366,
+  "hit": 0,
+  "brier": 0.36,
+  "base_brier": 0.2549750024507401
+ },
+ "actual": {
+  "id": "CN-600048",
+  "date": "2026-12-25",
+  "open": 5.32,
+  "high": 5.38,
+  "low": 5.27,
+  "close": 5.28
+ },
+ "forecast_file": "state/session-calls/2026-12-25/CN-600048.json",
+ "forecast_commit": "581b637",
+ "scored_at": "2026-12-25T18:09:58+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar (exchange-local date), https://finance.yahoo.com/quote/600048.SS/history/; cross-checked with Tencent quote (same OHLC)"
+}

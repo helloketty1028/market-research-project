@@ -1,0 +1,32 @@
+{
+  "version": "risk-v1",
+  "id": "CN-600048",
+  "origin": "2026-12-25",
+  "close": 5.28,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 27，距252日高点 -27.57%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/600048.SS/history/"
+    },
+    "fundamental": {
+      "tier": "yellow",
+      "reason": "前三季度归母净利23.32亿元，同比-16.03%，营收-10.80%（10-28披露）；11月签约金额131.92亿元，同比-26.79%，1-11月-11.89%（12-11披露）。反向因素：第三季度单季转盈。债务到期结构未核查",
+      "source": "https://pdf.dfcfw.com/pdf/H2_AN202612111832635402_1.pdf"
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "同业信用事件：22万科MTN005展期议案被否（12-24公告），原定12-28到期，宽限期至2027-02-15。公司自身：12-30股东会审议注销1.05亿股回购股份（偏正面）。东方财富解禁表未见新的限售解禁",
+      "source": "https://36kr.com/newsflashes/4126130981163521?f=rss"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "地产板块连跌两日，12-25地产ETF 512200 -3.04%、万科A -6.99%；反向因素：10-30至11-11三家券商维持买入。内部人交易未核查",
+      "source": "https://k.sina.com.cn/article_7857201856_1d45362c001908xw3g.html"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2026-12-25T18:09:57+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

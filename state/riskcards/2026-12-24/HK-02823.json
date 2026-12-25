@@ -1,0 +1,34 @@
+{
+  "version": "risk-v1",
+  "id": "HK-02823",
+  "origin": "2026-12-24",
+  "close": 14.16,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 46，距252日高点 -22.03%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/2823.HK/history/"
+    },
+    "fundamental": {
+      "tier": null,
+      "reason": "未完成核查",
+      "source": null
+    },
+    "event": {
+      "tier": "green",
+      "reason": "富时A50季度调整已于12-21生效（8进8出），下次审核2027年3月。基金分红公告未核查",
+      "source": "https://wap.eastmoney.com/a/202612193959464880.html"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "12-25 A股走弱：沪指-0.72%、创业板指-2.18%，但银行保险逆势上涨，对A50有缓冲；基金资金流未核查",
+      "source": "https://m.21jingji.com/article/20261225/herald/d35102eb645510a12663ebae2ae2106c.html"
+    }
+  },
+  "unchecked": [
+    "fundamental"
+  ],
+  "issued_at": "2026-12-25T18:09:57+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

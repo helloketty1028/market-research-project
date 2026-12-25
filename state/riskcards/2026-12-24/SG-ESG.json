@@ -1,0 +1,34 @@
+{
+  "version": "risk-v1",
+  "id": "SG-ESG",
+  "origin": "2026-12-24",
+  "close": 1.235,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 55，距252日高点 -22.81%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/ESG.SI/history/"
+    },
+    "fundamental": {
+      "tier": null,
+      "reason": "未完成核查",
+      "source": null
+    },
+    "event": {
+      "tier": "green",
+      "reason": "指数每年3月、9月审核，12月无定期调整；未来30天未查到已确认事件",
+      "source": "https://www.trackinsight.com/en/fund/XSES:ESG"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "前三大持仓为UOB、DBS、OCBC（10-31，搜索摘要）；花旗12-17下调DBS评级",
+      "source": "https://littlebigreddot.com/dbs-d05-citi-downgrade-buy-in-stages/"
+    }
+  },
+  "unchecked": [
+    "fundamental"
+  ],
+  "issued_at": "2026-12-25T18:09:57+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

@@ -1,0 +1,32 @@
+{
+  "version": "risk-v1",
+  "id": "SG-D05",
+  "origin": "2026-12-24",
+  "close": 61.13,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "red",
+      "reason": "波动率3年分位 89，距252日高点 -22.67%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/D05.SI/history/"
+    },
+    "fundamental": {
+      "tier": "yellow",
+      "reason": "第三季度净利28.13亿新元，同比-5%、环比-9%；净息差1.87%，上年同期1.96%；反向因素：不良率0.9%，拨备覆盖134%",
+      "source": "https://littlebigreddot.com/dbs-d05-citi-downgrade-buy-in-stages/"
+    },
+    "event": {
+      "tier": "green",
+      "reason": "01-01新董事长上任；未来30天未查到已确认财报或除息日",
+      "source": "https://www.asiaone.com/money/dbs-new-chairman-anthony-lim-retire-peter-seah"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "花旗12-17由买入下调至中性，目标价78→63新元；12月CLSA、麦格理亦下调目标价，但仍高于现价。内部人交易未核查",
+      "source": "https://littlebigreddot.com/dbs-d05-citi-downgrade-buy-in-stages/"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2026-12-25T18:09:57+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

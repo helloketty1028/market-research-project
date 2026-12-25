@@ -1,0 +1,33 @@
+{
+  "version": "risk-v1",
+  "id": "HK-02899",
+  "origin": "2026-12-24",
+  "close": 24.98,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 22，距252日高点 -46.83%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/2899.HK/history/"
+    },
+    "fundamental": {
+      "tier": "green",
+      "reason": "前三季度归母净利575.26亿元，同比+51.93%；第三季度环比-3.85%，成本上升需跟踪（10-23披露）",
+      "source": "https://news.futunn.com/en/post/1002248931/major-banks-morgan-stanley-zijin-mining-02899-hk-q3-results"
+    },
+    "event": {
+      "tier": "green",
+      "reason": "12-30股东会审议注册资本变更和增补独董，属程序性；A股回购进行中。未来30天未查到已确认的财报或除权；H股解禁未核查",
+      "source": "https://www.caiwennews.com/article/1741981.shtml"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "三季报后投行下调目标价：汇丰58→51、另一投行51→48港元（来源对高盛或花旗说法不一），评级仍为买入；金价年内约-16%。内部人交易未核查",
+      "source": "https://www.ad-hoc-news.de/boerse/news/corporate-news/hsbc-cuts-zijin-mining-stock-target-to-hkd-51-from-hkd-58/70421259"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2026-12-25T18:09:57+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。",
+  "data_note": "Yahoo 12-24 日线为零成交占位行（24.94）；本卡在内存中改用 state/session-scores/2026-12-24/HK-02899.json 已归档的真实 OHLC（收盘 24.98）"
+}

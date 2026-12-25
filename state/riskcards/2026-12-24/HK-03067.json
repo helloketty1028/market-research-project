@@ -1,0 +1,34 @@
+{
+  "version": "risk-v1",
+  "id": "HK-03067",
+  "origin": "2026-12-24",
+  "close": 7.585,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 51，距252日高点 -39.71%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/3067.HK/history/"
+    },
+    "fundamental": {
+      "tier": null,
+      "reason": "未完成核查",
+      "source": null
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "美国AI芯片出口法案待签署（期限2027-01-01），中方称将坚决反制。恒生科技指数扩容至50只已于12-07生效",
+      "source": "https://www.yahoo.com/news/politics/articles/trump-sign-chip-export-controls-182450242.html"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "指数随法案消息大幅波动，12-23和12-24反弹属消息缓解而非解决；资金流未核查",
+      "source": "https://orientink.substack.com/p/export-bill-hits-ai-hardware-as-mega"
+    }
+  },
+  "unchecked": [
+    "fundamental"
+  ],
+  "issued_at": "2026-12-25T18:09:57+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}
