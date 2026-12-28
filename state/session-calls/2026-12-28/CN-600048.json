@@ -1,0 +1,30 @@
+{
+ "model_output": {
+  "id": "CN-600048",
+  "session": "2026-12-28",
+  "previous_session": "2026-12-25",
+  "version": "oc-sign-v1",
+  "p_up": 0.5882352941176471,
+  "base": 0.49504950495049505,
+  "history_days": 100,
+  "matches": 49
+ },
+ "issued_at": "2026-12-28T08:03:55+08:00",
+ "cutoff": "2026-12-28T08:03:55+08:00",
+ "market_open": "2026-12-28T09:30:00+08:00 (SSE)",
+ "data": {
+  "source": "Yahoo Finance daily OHLC, fetched pre-open",
+  "url": "https://finance.yahoo.com/quote/600048.SS/history/",
+  "range": [
+   "2026-07-31",
+   "2026-12-25"
+  ],
+  "n": 100,
+  "calendar_continuous": true,
+  "calendar": "history/CN-600048/sessions.csv"
+ },
+ "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-25 open->close 5.32->5.28 (not up). No news adjustment.",
+ "risks": "First session after the Christmas break: thin holiday trading and several days of offshore news to absorb. Vanke note 22万科MTN005 reaches its original maturity today (grace period granted).",
+ "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+ "seal_commit": null
+}

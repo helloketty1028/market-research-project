@@ -1,0 +1,37 @@
+{
+ "model_output": {
+  "id": "HK-02714",
+  "session": "2026-12-28",
+  "previous_session": "2026-12-24",
+  "version": "oc-sign-v1",
+  "p_up": 0.574468085106383,
+  "base": 0.5445544554455446,
+  "history_days": 100,
+  "matches": 45
+ },
+ "issued_at": "2026-12-28T08:03:55+08:00",
+ "cutoff": "2026-12-28T08:03:55+08:00",
+ "market_open": "2026-12-28T09:30:00+08:00 (HKEX)",
+ "data": {
+  "source": "Yahoo Finance daily OHLC, fetched pre-open",
+  "url": "https://finance.yahoo.com/quote/2714.HK/history/",
+  "range": [
+   "2026-08-05",
+   "2026-12-24"
+  ],
+  "n": 100,
+  "calendar_continuous": true,
+  "calendar": "history/HK-02714/sessions.csv",
+  "substituted_bars": [
+   {
+    "date": "2026-12-24",
+    "file": "state/session-scores/2026-12-24/HK-02714.json",
+    "reason": "Yahoo row is currently null or a zero-volume placeholder; Yahoo bar archived at that evening close used"
+   }
+  ]
+ },
+ "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-24 open->close 38.04->37.5 (not up). No news adjustment.",
+ "risks": "First session after the Christmas break: thin holiday trading and several days of offshore news to absorb.",
+ "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+ "seal_commit": null
+}
