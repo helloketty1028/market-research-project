@@ -1,0 +1,30 @@
+{
+ "model_output": {
+  "id": "US-QQQ",
+  "session": "2026-12-28",
+  "previous_session": "2026-12-24",
+  "version": "oc-sign-v1",
+  "p_up": 0.5625,
+  "base": 0.4752475247524752,
+  "history_days": 100,
+  "matches": 46
+ },
+ "issued_at": "2026-12-28T18:07:38+08:00",
+ "cutoff": "2026-12-28T18:07:38+08:00",
+ "market_open": "2026-12-28T09:30:00-05:00 (NYSE/Nasdaq; = 2026-12-28T22:30:00+08:00)",
+ "data": {
+  "source": "Alpha Vantage TIME_SERIES_DAILY compact (raw, unadjusted OHLC) via MCP; opens and closes compared with history/US-QQQ/risk_bars.csv (Yahoo) on common dates",
+  "url": "https://www.alphavantage.co/documentation/#daily",
+  "range": [
+   "2026-08-05",
+   "2026-12-24"
+  ],
+  "n": 100,
+  "calendar_continuous": true,
+  "calendar": "history/US-QQQ/sessions.csv"
+ },
+ "rationale": "Pure statistical oc-sign-v1 frequency estimate: prior session 2026-12-24 (half day) was up open->close (679.05->680.84); conditional rate 0.562 (46 matches) vs base 0.475. No news adjustment.",
+ "risks": "Prior session was a half day. Weekend news on the AI chip export bill and promised Chinese countermeasures is not in the model; Nasdaq futures were -1.02% at 09:56 UTC. Thin year-end trading.",
+ "invalidation": "Large overnight gap or policy headline before 09:30 ET; model is a trial frequency estimate pending forward test.",
+ "seal_commit": null
+}
