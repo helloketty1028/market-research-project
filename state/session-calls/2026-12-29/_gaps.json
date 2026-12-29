@@ -1,0 +1,4 @@
+{
+ "HK-02823": "not sealed: missing validated daily bars ['2026-12-18', '2026-12-24']; Yahoo daily close null or zero-volume placeholder (checked 2026-12-29T08:03:43+08:00); 5m composites are not allowed for oc-sign-v1",
+ "HK-03067": "not sealed: missing validated daily bars ['2026-12-18', '2026-12-24']; Yahoo daily close null or zero-volume placeholder (checked 2026-12-29T08:03:43+08:00); 5m composites are not allowed for oc-sign-v1"
+}
