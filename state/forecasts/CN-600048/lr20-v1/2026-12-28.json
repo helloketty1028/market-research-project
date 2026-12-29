@@ -1,0 +1,18 @@
+{
+  "model_probability": null,
+  "baseline": 0.4696843853820598,
+  "test_windows": 107,
+  "brier": 0.26383523414651655,
+  "baseline_brier": 0.2537855186287931,
+  "date": "2026-12-28",
+  "issued_at": "2026-12-29T08:05:20.456341+08:00",
+  "symbol": "600048",
+  "id": "CN-600048",
+  "currency": "CNY",
+  "horizon": 20,
+  "model": "lr20-v1",
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, 600048.SS, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "calendar_source": "exchange_calendars 4.13.3 XSHG; config/calendar-supplement.json (2027 provisional)",
+  "history_sha256": "a391c2f06783958c6738ae0858604d2ce627717f45601b8030906c3c8c6d91d9"
+}
