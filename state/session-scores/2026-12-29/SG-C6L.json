@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "SG-C6L",
+  "session": "2026-12-29",
+  "version": "oc-sign-v1",
+  "actual_up": 1,
+  "open_to_close": 0.007385524372230501,
+  "high_from_open": 0.00886262924667669,
+  "low_from_open": 0,
+  "intraday_range": 0.008862629246676587,
+  "hit": 0,
+  "brier": 0.3194706994328923,
+  "base_brier": 0.30742084109401047
+ },
+ "actual": {
+  "id": "SG-C6L",
+  "date": "2026-12-29",
+  "open": 6.77,
+  "high": 6.83,
+  "low": 6.77,
+  "close": 6.82
+ },
+ "forecast_file": "state/session-calls/2026-12-29/SG-C6L.json",
+ "forecast_commit": "1bbcfc5",
+ "scored_at": "2026-12-29T18:08:15+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar (exchange-local date), https://finance.yahoo.com/quote/C6L.SI/history/"
+}

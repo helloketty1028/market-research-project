@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "CN-600048",
+  "market": "CN",
+  "origin": "2026-12-22",
+  "horizon": "h5",
+  "expiry": "2026-12-29",
+  "band": [
+    5.2123,
+    5.8036
+  ],
+  "width_pct": 10.75,
+  "close_at_expiry": 5.32,
+  "covered": true,
+  "miss_side": null,
+  "touched_low": false,
+  "touched_high": false,
+  "support_s20": 4.88,
+  "support_touched": false,
+  "support_held": true,
+  "stop": 5.1875,
+  "stop_triggered": false,
+  "after_stop": null,
+  "tier_at_issue": "yellow",
+  "fwd_return_pct": -3.27,
+  "max_drawdown_pct": -4.73,
+  "scored_at": "2026-12-29T18:07:58+08:00",
+  "source": "https://finance.yahoo.com/quote/600048.SS/history/"
+}

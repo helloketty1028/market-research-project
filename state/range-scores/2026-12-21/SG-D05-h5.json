@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "SG-D05",
+  "market": "SG",
+  "origin": "2026-12-21",
+  "horizon": "h5",
+  "expiry": "2026-12-29",
+  "band": [
+    58.4439,
+    62.8564
+  ],
+  "width_pct": 7.28,
+  "close_at_expiry": 62.17,
+  "covered": true,
+  "miss_side": null,
+  "touched_low": false,
+  "touched_high": false,
+  "support_s20": 58.9,
+  "support_touched": false,
+  "support_held": true,
+  "stop": 58.1189,
+  "stop_triggered": false,
+  "after_stop": null,
+  "tier_at_issue": "red",
+  "fwd_return_pct": 2.57,
+  "max_drawdown_pct": -0.18,
+  "scored_at": "2026-12-29T18:07:58+08:00",
+  "source": "https://finance.yahoo.com/quote/D05.SI/history/"
+}
