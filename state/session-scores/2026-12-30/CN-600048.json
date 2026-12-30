@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "CN-600048",
+  "session": "2026-12-30",
+  "version": "oc-sign-v1",
+  "actual_up": 0,
+  "open_to_close": 0,
+  "high_from_open": 0.017045454545454586,
+  "low_from_open": -0.007575757575757569,
+  "intraday_range": 0.0246212121212121,
+  "hit": 0,
+  "brier": 0.3694732795078815,
+  "base_brier": 0.2549750024507401
+ },
+ "actual": {
+  "id": "CN-600048",
+  "date": "2026-12-30",
+  "open": 5.28,
+  "high": 5.37,
+  "low": 5.24,
+  "close": 5.28
+ },
+ "forecast_file": "state/session-calls/2026-12-30/CN-600048.json",
+ "forecast_commit": "c8d6407",
+ "scored_at": "2026-12-30T18:08:06+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar (exchange-local date), https://finance.yahoo.com/quote/600048.SS/history/"
+}

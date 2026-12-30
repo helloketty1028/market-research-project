@@ -1,0 +1,27 @@
+{
+ "score": {
+  "id": "SG-ESG",
+  "session": "2026-12-30",
+  "version": "oc-sign-v1",
+  "actual_up": 0,
+  "open_to_close": -0.0016012810248198228,
+  "high_from_open": 0.0008006405124099114,
+  "low_from_open": -0.006405124099279402,
+  "intraday_range": 0.007205764611689269,
+  "hit": 1,
+  "brier": 0.04938271604938271,
+  "base_brier": 0.07146358200176454
+ },
+ "actual": {
+  "id": "SG-ESG",
+  "date": "2026-12-30",
+  "open": 1.249,
+  "high": 1.25,
+  "low": 1.241,
+  "close": 1.247
+ },
+ "forecast_file": "state/session-calls/2026-12-30/SG-ESG.json",
+ "forecast_commit": "c8d6407",
+ "scored_at": "2026-12-30T18:08:06+08:00",
+ "actual_source": "Yahoo Finance chart API daily bar (exchange-local date), https://finance.yahoo.com/quote/ESG.SI/history/"
+}

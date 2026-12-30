@@ -1,0 +1,75 @@
+{
+  "version": "rng-v1",
+  "id": "SG-D05",
+  "market": "SG",
+  "currency": "SGD",
+  "origin": "2026-12-30",
+  "close": 61.72,
+  "sigma_daily": 0.0117,
+  "sigma_ewma": 0.01272,
+  "sigma_252": 0.01058,
+  "confidence": 0.8,
+  "bands": {
+    "h5": {
+      "sessions": 5,
+      "expiry": "2027-01-07",
+      "low": 59.6848,
+      "high": 63.8246,
+      "width_pct": 6.71,
+      "note": null
+    },
+    "h21": {
+      "sessions": 21,
+      "expiry": "2027-01-29",
+      "low": 57.6212,
+      "high": 66.1104,
+      "width_pct": 13.75,
+      "note": null
+    },
+    "h63": {
+      "sessions": 63,
+      "expiry": "2027-04-02",
+      "low": 54.7943,
+      "high": 69.5211,
+      "width_pct": 23.86,
+      "note": null
+    }
+  },
+  "atr14": 1.1076,
+  "stop": 59.5047,
+  "support": {
+    "s20": 58.9,
+    "s60": 58.9
+  },
+  "resistance": {
+    "r20": 67.1,
+    "r60": 78.56
+  },
+  "sma50": 67.1542,
+  "sma200": 67.7044,
+  "dd_252": -21.92,
+  "vol_pct_3y": 91,
+  "vol_21d_daily": 0.01371,
+  "staged_buys": [
+    {
+      "weight": 0.3,
+      "price": 58.9
+    },
+    {
+      "weight": 0.3,
+      "price": 57.7924
+    },
+    {
+      "weight": 0.4,
+      "price": 56.6847
+    }
+  ],
+  "market_tier": "red",
+  "disclaimer": "区间基于历史波动率，是统计参考，不是买卖建议；价位可能被跌穿或突破。",
+  "issued_at": "2026-12-30T18:08:05+08:00",
+  "data": {
+    "archived_last": "2026-12-29",
+    "vendor": "Yahoo Finance D05.SI",
+    "url": "https://finance.yahoo.com/quote/D05.SI/history/"
+  }
+}
