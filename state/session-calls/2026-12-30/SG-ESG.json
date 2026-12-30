@@ -1,0 +1,38 @@
+{
+ "model_output": {
+  "id": "SG-ESG",
+  "session": "2026-12-30",
+  "previous_session": "2026-12-29",
+  "version": "oc-sign-v1",
+  "p_up": 0.2222222222222222,
+  "base": 0.26732673267326734,
+  "history_days": 100,
+  "matches": 25
+ },
+ "issued_at": "2026-12-30T08:03:46+08:00",
+ "cutoff": "2026-12-30T08:03:46+08:00",
+ "market_open": "2026-12-30T09:00:00+08:00 (SGX)",
+ "data": {
+  "source": "Yahoo Finance daily OHLC, fetched pre-open",
+  "url": "https://finance.yahoo.com/quote/ESG.SI/history/",
+  "range": [
+   "2026-08-06",
+   "2026-12-29"
+  ],
+  "n": 100,
+  "calendar_continuous": true,
+  "calendar": "history/SG-ESG/sessions.csv",
+  "substituted_bars": [
+   {
+    "date": "2026-12-29",
+    "file": "state/session-scores/2026-12-29/SG-ESG.json",
+    "reason": "Yahoo row is currently null or a zero-volume placeholder; Yahoo bar archived at that evening close used"
+   }
+  ],
+  "note": "2026-11-23 is a zero-volume flat row (1.211) as archived in history/SG-ESG/risk_bars.csv; counted as not up, same treatment as earlier sealed sessions; official trading that day not verified"
+ },
+ "rationale": "Pure statistical oc-sign-v1 frequency estimate: previous session 2026-12-29 open->close 1.235->1.249 (up). No news adjustment.",
+ "risks": "Year-end holiday week: thin trading; overnight US and offshore news not reflected in the number.",
+ "invalidation": "Trading halt or a gap open far outside the prior range; trial frequency estimate pending forward test.",
+ "seal_commit": null
+}
