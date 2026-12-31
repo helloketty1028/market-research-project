@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "SG-ESG",
+  "market": "SG",
+  "origin": "2026-12-23",
+  "horizon": "h5",
+  "expiry": "2026-12-31",
+  "band": [
+    1.2051,
+    1.2718
+  ],
+  "width_pct": 5.39,
+  "close_at_expiry": 1.233,
+  "covered": true,
+  "miss_side": null,
+  "touched_low": false,
+  "touched_high": false,
+  "support_s20": 1.202,
+  "support_touched": false,
+  "support_held": true,
+  "stop": 1.2043,
+  "stop_triggered": false,
+  "after_stop": null,
+  "tier_at_issue": "yellow",
+  "fwd_return_pct": -0.4,
+  "max_drawdown_pct": -0.57,
+  "scored_at": "2026-12-31T18:08:06+08:00",
+  "source": "https://finance.yahoo.com/quote/ESG.SI/history/"
+}
