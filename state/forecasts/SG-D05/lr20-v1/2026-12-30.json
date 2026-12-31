@@ -1,0 +1,18 @@
+{
+  "model_probability": null,
+  "baseline": 0.6325711993582029,
+  "test_windows": 112,
+  "brier": 0.26085022008465586,
+  "baseline_brier": 0.23509989686354305,
+  "date": "2026-12-30",
+  "issued_at": "2026-12-31T08:05:50.603654+08:00",
+  "symbol": "D05",
+  "id": "SG-D05",
+  "currency": "SGD",
+  "horizon": 20,
+  "model": "lr20-v1",
+  "basis": "total_return",
+  "source": "Yahoo Finance chart API v8, D05.SI, adjclose (vendor dividend+split adjustment, not independently verified); daily increments chained from same-response adjclose ratios",
+  "calendar_source": "exchange_calendars 4.13.3 XSES; config/calendar-supplement.json (2027 provisional)",
+  "history_sha256": "cc9690d7f3380014fbd1b7796d6e593c2d5acdca5c73a735de3f7c847480ab89"
+}
