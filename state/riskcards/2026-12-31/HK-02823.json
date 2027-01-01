@@ -1,0 +1,35 @@
+{
+  "version": "risk-v1",
+  "id": "HK-02823",
+  "origin": "2026-12-31",
+  "close": 14.39,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 33，距252日高点 -20.76%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/2823.HK/history/"
+    },
+    "fundamental": {
+      "tier": null,
+      "reason": "未完成核查",
+      "source": null
+    },
+    "event": {
+      "tier": "green",
+      "reason": "富时A50季度调整已于12-21生效，下次审核2027年3月。未来30天未查到已确认的基金事件；分红公告未核查",
+      "source": "https://wap.eastmoney.com/a/202612193959464880.html"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "12-31沪指+0.76%但A股银行走弱，基金收跌1.30%至14.39（港股半日市，未反映A股下午）；基金资金流未核查",
+      "source": "https://www.blackrock.com/hk/en/products/251797/ishares-ftse-china-a50-etf"
+    }
+  },
+  "unchecked": [
+    "fundamental"
+  ],
+  "issued_at": "2027-01-01T18:09:10+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。",
+  "data_note": "2026-12-24 日线为零成交占位行（14.16），本卡在内存中改用 state/ranges/2026-12-24/HK-02823.json 的已归档收盘 14.16；2026-12-31 日线为零成交占位行（14.41），本卡在内存中改用 state/ranges/2026-12-31/HK-02823.json 的已归档收盘 14.39"
+}

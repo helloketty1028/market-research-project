@@ -1,0 +1,32 @@
+{
+  "version": "risk-v1",
+  "id": "US-QQQ",
+  "origin": "2026-12-31",
+  "close": 662.52,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "red",
+      "reason": "波动率3年分位 84，距252日高点 -13.15%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/QQQ/history/"
+    },
+    "fundamental": {
+      "tier": "green",
+      "reason": "代理口径：标普500信息技术板块四季度盈利预估同比+62.0%，高于9-30的54.5%；标普500前瞻市盈率16.9倍，低于5年和10年均值（FactSet，12-18）。QQQ自身持仓估值未核查",
+      "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121826.pdf"
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "01-08非农、01-13 CPI、1月下旬美联储会议（市场隐含加息概率约85%，现行4.00%–4.25%）；芯片出口法案生效及中方可能反制；大型科技股财报日期未确认",
+      "source": "https://finance.yahoo.com/economy/policy/articles/fed-signals-more-rate-hikes-100000532.html"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "标普四连跌；恐慌贪婪41（第三方，12-31）；QQQ低于50日和200日线。英伟达内部人12-01至12-18出售约495万美元，均按预设计划（二手汇总）",
+      "source": "https://fourweekmba.com/ai-nvidia-insiders-sold-4-95m-in-early-december-down-97/"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2027-01-01T18:09:11+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

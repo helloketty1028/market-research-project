@@ -1,0 +1,33 @@
+{
+  "version": "risk-v1",
+  "id": "HK-02899",
+  "origin": "2026-12-31",
+  "close": 26.46,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 22，距252日高点 -43.68%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/2899.HK/history/"
+    },
+    "fundamental": {
+      "tier": "green",
+      "reason": "前三季归母净利575.26亿元，同比+51.93%（10-23披露，沿用上周核查）；成本上升需跟踪。未查到2026年度业绩预告或2027年产量指引",
+      "source": "https://news.futunn.com/en/post/1002248931/major-banks-morgan-stanley-zijin-mining-02899-hk-q3-results"
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "美国精炼铜15%关税01-01生效、2028年起30%，影响大且方向不定：ING认为铜价风险偏上行，同时提示美国库存高、中国需求弱、美元强会限制涨幅。12-30股东会两项议案均通过（程序性）。H股解禁未核查",
+      "source": "https://think.ing.com/articles/us-copper-tariffs-deepen-global-supply-divide"
+    },
+    "sentiment": {
+      "tier": "green",
+      "reason": "12-31 COMEX铜收涨10%，LME铜盘中最多涨9%，紫金H收涨6.87%；券商评级以买入为主（汇总站，目标价多为10月数据）。短线涨幅大，有回吐可能；内部人交易未核查",
+      "source": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2027-01-01T18:09:10+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。",
+  "data_note": "2026-12-24 日线为零成交占位行（24.94），本卡在内存中改用 state/session-scores/2026-12-24/HK-02899.json 的已归档收盘 24.98；2026-12-31 日线为零成交占位行（26.38），本卡在内存中改用 state/session-scores/2026-12-31/HK-02899.json 的已归档收盘 26.46"
+}

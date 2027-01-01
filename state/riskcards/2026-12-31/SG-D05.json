@@ -1,0 +1,32 @@
+{
+  "version": "risk-v1",
+  "id": "SG-D05",
+  "origin": "2026-12-31",
+  "close": 61.63,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "red",
+      "reason": "波动率3年分位 90，距252日高点 -22.04%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/D05.SI/history/"
+    },
+    "fundamental": {
+      "tier": "yellow",
+      "reason": "第三季度净利28.13亿新元，同比-5%；净息差1.87%，上年同期1.96%；反向因素：不良率0.9%，拨备覆盖134%（沿用上周核查，本周无新财报）",
+      "source": "https://littlebigreddot.com/dbs-d05-citi-downgrade-buy-in-stages/"
+    },
+    "event": {
+      "tier": "green",
+      "reason": "01-01新董事长上任。四季度业绩日期未公布（去年为01-12发通知、02-09发布，推测落在30天之外）；未查到除息日",
+      "source": "https://links.sgx.com/1.0.0/corporate-announcements/DJH6KRA64JN0ODNS/871811_FY25FinancialResultsNotice.pdf"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "花旗12-17由买入下调至中性，目标价78→63新元；12月CLSA、麦格理亦下调目标价。本周未查到新的评级变动；内部人交易未核查",
+      "source": "https://littlebigreddot.com/dbs-d05-citi-downgrade-buy-in-stages/"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2027-01-01T18:09:11+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

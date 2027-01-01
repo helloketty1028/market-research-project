@@ -1,0 +1,32 @@
+{
+  "version": "risk-v1",
+  "id": "SG-C6L",
+  "origin": "2026-12-31",
+  "close": 6.84,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "red",
+      "reason": "波动率3年分位 92，距252日高点 -13.64%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/C6L.SI/history/"
+    },
+    "fundamental": {
+      "tier": "yellow",
+      "reason": "上半财年净利1.34亿新元，同比-43.9%，对冲前燃油成本+90.3%（11-11披露）；11月客座率85.3%，同比-2.0个百分点",
+      "source": "https://www.asiaone.com/money/singapore-airlines-fy2026-2027-first-half-results"
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "美国考虑再次打击伊朗，特朗普称并非迫在眉睫但未排除；布伦特12-31升至约90美元，燃油成本和中东航线有风险。12月运营数据约1月中旬，日期未确认；三季度业绩日未查到",
+      "source": "https://www.theweek.in/news/middle-east/2027/01/01/trump-says-fresh-strikes-on-iran-are-not-imminent-but-keeps-military-option-open.html"
+    },
+    "sentiment": {
+      "tier": "green",
+      "reason": "券商以持有为主，平均目标价约6.99新元，接近现价6.84；摩根大通12-10上调至增持（汇总站摘要，沿用上周核查）。内部人交易未核查",
+      "source": "https://www.investing.com/equities/singapore-airlines-consensus-estimates"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2027-01-01T18:09:11+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}

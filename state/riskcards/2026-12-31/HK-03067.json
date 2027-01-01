@@ -1,0 +1,33 @@
+{
+  "version": "risk-v1",
+  "id": "HK-03067",
+  "origin": "2026-12-31",
+  "close": 7.38,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 17，距252日高点 -41.34%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/3067.HK/history/"
+    },
+    "fundamental": {
+      "tier": "green",
+      "reason": "基金市盈率15.05倍、市净率1.85倍（贝莱德月报，截至11-30，早于12-07扩容至50只，为旧成分口径）。未见估值偏高；成分股盈利未逐只核查",
+      "source": "https://www.blackrock.com/hk/en/literature/fact-sheet/3067-ishares-hang-seng-tech-etf-fund-fact-sheet-en-hk.pdf"
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "美国芯片出口法案约01-01生效，中方称将坚决反制，未公布具体措施；中国稀土管制的暂停期01-10届满，延期公告待发",
+      "source": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "恒生科技指数2026年跌36.03%；分析人士提示2027上半年解禁高峰和流动性偏紧（12-31报道）。基金资金流未核查",
+      "source": "https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-12-31/doc-inkfyxmq1011296.shtml"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2027-01-01T18:09:10+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。",
+  "data_note": "2026-12-24 日线为零成交占位行（7.585），本卡在内存中改用 state/ranges/2026-12-24/HK-03067.json 的已归档收盘 7.585；2026-12-31 日线为零成交占位行（7.38），本卡在内存中改用 state/ranges/2026-12-31/HK-03067.json 的已归档收盘 7.38"
+}

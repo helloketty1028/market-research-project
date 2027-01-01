@@ -1,0 +1,32 @@
+{
+  "version": "risk-v1",
+  "id": "CN-600048",
+  "origin": "2026-12-31",
+  "close": 5.28,
+  "overall": "red",
+  "dimensions": {
+    "market": {
+      "tier": "yellow",
+      "reason": "波动率3年分位 20，距252日高点 -27.57%，低于200日线",
+      "source": "https://finance.yahoo.com/quote/600048.SS/history/"
+    },
+    "fundamental": {
+      "tier": "yellow",
+      "reason": "前三季归母净利同比-16.03%，11月签约额同比-26.79%（12-11简报）；中指研究院口径2026年销售额2322.0亿元，较上年约-8.2%（按该文所载上年数自算），仍居首位，同期百强-13.3%（01-01发布）。债务到期结构未核查",
+      "source": "https://m.21jingji.com/article/20270101/herald/02de6498c9c0d609703afd3e417bdcab.html"
+    },
+    "event": {
+      "tier": "yellow",
+      "reason": "同业信用：万科12-28公告把13只境内债（余额130.34亿元）纳入同一解决方案研究。公司自身：12-30股东会通过注销1.05亿股回购股份（证券时报12-30 22:31，偏正面），尚需债权人通知等程序。12月销售简报日期未公布",
+      "source": "https://m.21jingji.com/article/20270101/herald/02de6498c9c0d609703afd3e417bdcab.html"
+    },
+    "sentiment": {
+      "tier": "yellow",
+      "reason": "行业销售仍在下滑，百强全年-13.3%；反向因素：销售居首、注销回购股份获通过。本周未查到新的券商评级；内部人交易未核查",
+      "source": "https://m.21jingji.com/article/20270101/herald/02de6498c9c0d609703afd3e417bdcab.html"
+    }
+  },
+  "unchecked": [],
+  "issued_at": "2027-01-01T18:09:10+08:00",
+  "rule": "任一维度红或两个及以上黄 → 红；一个黄 → 黄；否则绿。未核查的维度不计入，须在报告中写明。"
+}
