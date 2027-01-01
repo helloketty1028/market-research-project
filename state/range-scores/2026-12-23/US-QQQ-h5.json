@@ -1,0 +1,29 @@
+{
+  "version": "rng-v1",
+  "id": "US-QQQ",
+  "market": "US",
+  "origin": "2026-12-23",
+  "horizon": "h5",
+  "expiry": "2026-12-31",
+  "band": [
+    641.6026,
+    714.899
+  ],
+  "width_pct": 10.82,
+  "close_at_expiry": 662.52,
+  "covered": true,
+  "miss_side": null,
+  "touched_low": false,
+  "touched_high": false,
+  "support_s20": 607.74,
+  "support_touched": false,
+  "support_held": true,
+  "stop": 644.1578,
+  "stop_triggered": false,
+  "after_stop": null,
+  "tier_at_issue": "red",
+  "fwd_return_pct": -2.18,
+  "max_drawdown_pct": -3.0,
+  "scored_at": "2027-01-01T08:05:16+08:00",
+  "source": "https://finance.yahoo.com/quote/QQQ/history/"
+}
